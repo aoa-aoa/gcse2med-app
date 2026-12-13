@@ -101,8 +101,10 @@ export function Card({ children, style, tone = "white", onPress }: { children: R
     </View>
   );
   if (!onPress) return body;
+  // The pressable wrapper has to take the card's place in a row (flex, width).
+  const { flex, flexGrow, flexShrink, flexBasis, width, alignSelf } = StyleSheet.flatten(style) ?? {};
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [pressed && styles.pressed]}>
+    <Pressable onPress={onPress} accessibilityRole="button" style={({ pressed }) => [{ flex, flexGrow, flexShrink, flexBasis, width, alignSelf }, pressed && styles.pressed]}>
       {body}
     </Pressable>
   );
