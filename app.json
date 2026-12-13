@@ -58,7 +58,8 @@
         "expo-image-picker",
         {
           "photosPermission": "Choose photos of your work to hand in to your tutor or send in chat.",
-          "cameraPermission": "Take photos of your written work to hand in to your tutor or send in chat."
+          "cameraPermission": "Take photos of your written work to hand in to your tutor or send in chat.",
+          "microphonePermission": false
         }
       ]
     ],

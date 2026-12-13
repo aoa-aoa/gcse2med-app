@@ -55,6 +55,41 @@ npx expo start               # scan the QR code with Expo Go, or press i / a / w
 
 `npm run check` runs the type check and lint. Both are clean.
 
+## Run it in Xcode (iOS Simulator)
+
+The `ios/` folder is a normal Xcode project, generated from this code with
+`npx expo prebuild`. It runs the same screens: Xcode builds the iPhone shell, and
+the app's code comes from this folder, so edits show up straight away.
+
+You need a Mac with **Xcode** (App Store), **Node 20+** (`brew install node`) and
+**CocoaPods** (`brew install cocoapods`). Then, once:
+
+```bash
+npm install
+cp .env.example .env.local      # put in the Supabase URL and key, same as the website
+cd ios && pod install && cd ..  # downloads the iOS libraries (a few minutes)
+```
+
+Every time:
+
+1. In Terminal, in this folder: `npx expo start` and leave it running.
+2. Open **`ios/GCSE2MED.xcworkspace`**. Use the `.xcworkspace`, not the `.xcodeproj`.
+3. At the top of Xcode pick a simulator (e.g. iPhone 16), then press **Run** (⌘R).
+
+Or skip Xcode's window: `npx expo run:ios` builds and opens the simulator in one go.
+
+Good to know:
+
+- **Signing.** The simulator needs no Apple account. To run on your own iPhone,
+  choose your team under the GCSE2MED target → Signing & Capabilities.
+- **Push notifications** don't arrive in the simulator. Everything else (chat,
+  camera roll uploads, lessons) works. Test push on a real phone.
+- **If you change `app.json`** (name, icon, permissions, plugins), regenerate
+  the project with `npx expo prebuild --platform ios --clean`, then `pod install`
+  again. Don't hand-edit files in `ios/`, because that command overwrites them.
+- **"node: command not found" in Xcode**: create `ios/.xcode.env.local`
+  containing `export NODE_BINARY=$(which node)` (run `which node` to check the path).
+
 ## Content
 
 `src/content/` holds the flashcards and questions, copied from the website repo
