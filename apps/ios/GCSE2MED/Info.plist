@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Filled in from Secrets.xcconfig at build time (see Secrets.example.xcconfig). -->
+	<key>GCSE2MEDSupabaseHost</key>
+	<string>$(GCSE2MED_SUPABASE_HOST)</string>
+	<key>GCSE2MEDSupabaseKey</key>
+	<string>$(GCSE2MED_SUPABASE_KEY)</string>
+	<key>GCSE2MEDSiteHost</key>
+	<string>$(GCSE2MED_SITE_HOST)</string>
+
+	<key>UIAppFonts</key>
+	<array>
+		<string>DMSans_400Regular.ttf</string>
+		<string>DMSans_500Medium.ttf</string>
+		<string>DMSans_700Bold.ttf</string>
+		<string>DMSans_800ExtraBold.ttf</string>
+		<string>ArchivoBlack_400Regular.ttf</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>SplashIcon</string>
+		<key>UIImageRespectsSafeAreaInsets</key>
+		<false/>
+	</dict>
+	<key>UIUserInterfaceStyle</key>
+	<string>Light</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>uk.gcse2med.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>gcse2med</string>
+			</array>
+		</dict>
+	</array>
+	<key>NSCameraUsageDescription</key>
+	<string>Take photos of your written work to hand in to your tutor or send in chat.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Choose photos of your work to hand in to your tutor or send in chat.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+</dict>
+</plist>
