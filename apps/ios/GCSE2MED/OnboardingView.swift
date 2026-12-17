@@ -1,21 +1,27 @@
 import SwiftUI
 
-/// First-run setup. Nothing here asks for or shows a grade: students say how
-/// each subject feels and where they lose marks, then a short check on real
-/// questions builds their first weak-spot map.
+/// First-run setup. Nothing here asks for or shows a grade. Students pick their
+/// subjects (with paper and how each one feels, all on one page), say where
+/// they lose marks and what they're aiming for, then set a routine. There is
+/// no quiz here: questions live in the app.
 struct OnboardingView: View {
     @Environment(AuthStore.self) private var auth
 
-    private enum Step: Int, CaseIterable { case year, board, subjects, papers, feel, marks, routine, check, map, code, reminders, ready }
-    private enum Feel: String { case shaky, ok, strong }
+    private enum Step: Int, CaseIterable { case year, board, subjects, marks, aim, routine, code, reminders, ready }
 
     private static let subjects: [(SubjectID, String)] = [(.maths, "➗"), (.biology, "🧬"), (.chemistry, "🧪"), (.physics, "⚡"), (.english, "📖")]
-    private static let markLoss: [(id: String, emoji: String, title: String, sub: String)] = [
-        ("forgetting", "🧠", "Forgetting content", "I knew it once, then it's gone"),
-        ("calculations", "🧮", "Calculations", "Units, rearranging, rounding"),
-        ("long", "✍️", "Long answers", "6-markers and explain questions"),
-        ("technique", "🎯", "Exam technique", "Not answering what's asked"),
-        ("careless", "⚡", "Careless slips", "Misreading, missed steps"),
+    private static let markLoss: [(id: String, emoji: String, title: String)] = [
+        ("forgetting", "🧠", "Forgetting content"),
+        ("calculations", "🧮", "Calculations"),
+        ("long", "✍️", "Long answers"),
+        ("technique", "🎯", "Exam technique"),
+        ("careless", "⚡", "Careless slips"),
+    ]
+    private static let aims: [(id: String, emoji: String, title: String)] = [
+        ("catch_up", "🧩", "Catch up on topics I've missed"),
+        ("mocks", "📝", "Get ready for my mocks"),
+        ("top_marks", "🚀", "Push for the top marks"),
+        ("consistent", "📅", "Revise a bit every day"),
     ]
 
     @State private var step: Step = .year
@@ -25,8 +31,10 @@ struct OnboardingView: View {
     @State private var mathsTier = "higher"
     @State private var route = "combined"
     @State private var sciTier = "H"
-    @State private var feel: [SubjectID: Feel] = [:]
+    /// How each subject feels, 1 (very hard) to 5 (very easy).
+    @State private var feel: [SubjectID: Int] = [:]
     @State private var marks: [String] = []
+    @State private var aim: String?
     @State private var examDate: String? = "2027-05-10"
     @State private var goal = 20
     @State private var reminder = "17:30"
@@ -35,12 +43,6 @@ struct OnboardingView: View {
     @State private var busy = false
     @State private var error: String?
     @State private var started = false
-
-    @State private var quiz: [Question] = []
-    @State private var quizLoading = false
-    @State private var qi = 0
-    @State private var results: [(result: QuestionResult, topic: String)] = []
-    @State private var checkStarted = Date()
 
     var body: some View {
         Screen {
@@ -80,49 +82,23 @@ struct OnboardingView: View {
             OptionRow(title: "Not sure yet", subtitle: "We'll use AQA until you change it", selected: board == nil) { board = nil }
         case .subjects:
             Txt("Which subjects are you revising?", .title)
-            Txt("Pick all that apply.", .body, color: Palette.slate)
+            Txt("Tap a subject to add it, then tell us your paper and how it feels.", .body, color: Palette.slate)
             ForEach(Self.subjects, id: \.0) { s, emoji in
-                OptionRow(title: s.name, subtitle: s == .english ? "Lessons only for now" : nil, selected: subjects.contains(s), emoji: emoji, multi: true) { toggle(&subjects, s) }
-            }
-        case .papers:
-            Txt("Which papers do you sit?", .title)
-            Txt("This only changes which questions you see. Not sure? Pick Higher and change it later.", .body, color: Palette.slate)
-            if subjects.contains(.maths) {
-                Txt("Maths", .heading)
-                HStack(spacing: Space.xs) {
-                    Chip(label: "Foundation", selected: mathsTier == "foundation") { mathsTier = "foundation" }
-                    Chip(label: "Higher", selected: mathsTier == "higher") { mathsTier = "higher" }
-                }
-            }
-            if subjects.contains(where: \.hasCards) {
-                Txt("Science", .heading)
-                OptionRow(title: "Combined Science", subtitle: "Two GCSEs covering all three sciences", selected: route == "combined") { route = "combined" }
-                OptionRow(title: "Separate sciences", subtitle: "Biology, Chemistry and Physics as three GCSEs", selected: route == "triple") { route = "triple" }
-                HStack(spacing: Space.xs) {
-                    Chip(label: "Foundation", selected: sciTier == "F") { sciTier = "F" }
-                    Chip(label: "Higher", selected: sciTier == "H") { sciTier = "H" }
-                }
-            }
-        case .feel:
-            Txt("How does each subject feel right now?", .title)
-            Txt("Be honest. This only decides where we test you first.", .body, color: Palette.slate)
-            ForEach(subjects) { s in
-                CardBox {
-                    Flow(spacing: Space.sm) {
-                        Txt(s.name, .bodyStrong).frame(minWidth: 100, alignment: .leading)
-                        HStack(spacing: Space.xs) {
-                            ForEach([Feel.shaky, .ok, .strong], id: \.self) { f in
-                                Chip(label: f == .ok ? "OK" : f.rawValue.capitalized, selected: feel[s] == f) { feel[s] = f }
-                            }
-                        }
-                    }
+                SubjectCard(subject: s, emoji: emoji, selected: subjects.contains(s), onToggle: { toggleSubject(s) }) {
+                    subjectDetails(s)
                 }
             }
         case .marks:
             Txt("Where do you lose the most marks?", .title)
-            Txt("Pick all that sound like you. We'll check with real questions.", .body, color: Palette.slate)
+            Txt("Pick all that sound like you.", .body, color: Palette.slate)
             ForEach(Self.markLoss, id: \.id) { m in
-                OptionRow(title: m.title, subtitle: m.sub, selected: marks.contains(m.id), emoji: m.emoji, multi: true) { toggle(&marks, m.id) }
+                OptionRow(title: m.title, selected: marks.contains(m.id), emoji: m.emoji, multi: true) { toggle(&marks, m.id) }
+            }
+        case .aim:
+            Txt("What's your main aim?", .title)
+            Txt("Pick the one that matters most right now.", .body, color: Palette.slate)
+            ForEach(Self.aims, id: \.id) { a in
+                OptionRow(title: a.title, selected: aim == a.id, emoji: a.emoji) { aim = a.id }
             }
         case .routine:
             Txt("Set your routine", .title)
@@ -141,32 +117,6 @@ struct OnboardingView: View {
             Flow {
                 ForEach(["16:00", "17:30", "19:00", "20:30"], id: \.self) { t in Chip(label: t, selected: reminder == t) { reminder = t } }
             }
-            CardBox(tone: .ink) {
-                Txt("\(goal) minutes a day is enough to work through a weak topic every few days. You can change this any time.", .body, color: Palette.white)
-            }
-        case .check:
-            if !quiz.isEmpty, qi < quiz.count {
-                Txt("QUICK CHECK · \(checkSubject.name.uppercased()) · \(qi + 1) OF \(quiz.count)", .caption, color: Palette.slate)
-                ProgressBar(value: Double(qi + 1) / Double(quiz.count))
-                QuestionView(q: quiz[qi], onDone: answer).id("\(quiz[qi].id)-\(qi)")
-            } else if quizLoading {
-                Txt("Loading questions…")
-            } else {
-                Txt("The quick check needs an internet connection. Skip it for now: your map fills in as you practise.")
-            }
-        case .map:
-            let right = results.filter(\.result.correct).count
-            Txt("Your \(checkSubject.name) starting map", .title)
-            Txt(results.isEmpty ? "Answer questions in Practise and your map fills in." : "\(right) of \(results.count) right. This isn't a grade. It shows which topics to fix first, and it gets sharper as you practise.", .body, color: Palette.slate)
-            ForEach(Array(results.enumerated()), id: \.offset) { _, r in
-                CardBox {
-                    HStack(spacing: Space.sm) {
-                        Circle().fill(r.result.correct ? Palette.green : Palette.red).frame(width: 12, height: 12)
-                        Txt(r.topic, .bodyStrong).frame(maxWidth: .infinity, alignment: .leading)
-                        Txt(r.result.correct ? "Looks OK" : "Fix first", .small, color: Palette.slate)
-                    }
-                }
-            }
         case .code:
             Txt("Have lessons with GCSE2MED?", .title)
             Txt("Enter the code from your tutor to see your timetable, message your tutor and hand in work. No code? Skip this.", .body, color: Palette.slate)
@@ -176,12 +126,68 @@ struct OnboardingView: View {
             Txt("Get reminders?", .title)
             Txt("A nudge at \(reminder) to keep your streak, a reminder before each lesson, and a message when your tutor replies or marks your work.", .body, color: Palette.slate)
         case .ready:
-            Txt("You're set up.", .display)
-            Txt("Every day, Today shows a short plan built from your weak spots: a few flashcards, a few questions, and any mistakes due again.", .body, color: Palette.slate)
-            CardBox(tone: .highlight) {
-                Txt("We never predict grades.", .bodyStrong)
-                Txt("We show what you've actually got right, topic by topic, so you know exactly what to fix next.")
+            readyPage
+        }
+    }
+
+    /// The panel that opens under a subject once it's picked.
+    @ViewBuilder private func subjectDetails(_ s: SubjectID) -> some View {
+        if s == .maths {
+            Txt("Which paper?", .small, color: Palette.slate)
+            Segmented(options: [("foundation", "Foundation"), ("higher", "Higher")], selection: $mathsTier)
+        } else if s.hasCards, s == firstScience {
+            Txt("Which course?", .small, color: Palette.slate)
+            Segmented(options: [("combined", "Combined"), ("triple", "Separate")], selection: $route)
+            Txt("Which paper?", .small, color: Palette.slate)
+            Segmented(options: [("F", "Foundation"), ("H", "Higher")], selection: $sciTier)
+            if subjects.filter(\.hasCards).count > 1 {
+                Txt("Applies to all your sciences.", .caption, color: Palette.slate)
             }
+        }
+        Txt("How does it feel right now?", .small, color: Palette.slate)
+        FeelScale(value: Binding(get: { feel[s] }, set: { feel[s] = $0 }), subject: s.name)
+    }
+
+    @ViewBuilder private var readyPage: some View {
+        Txt("You're set up.", .display)
+        Txt("Here's your plan. You can change any of it in Settings.", .body, color: Palette.slate)
+
+        if let examDate {
+            let days = Dates.daysUntil(examDate)
+            CardBox(tone: .ink, spacing: Space.xxs) {
+                Txt("\(days)", .display, color: Palette.highlight)
+                Txt(days == 1 ? "day until your first exam" : "days until your first exam", .bodyStrong, color: Palette.white)
+                Txt("At \(goal) minutes a day, that's about \(hoursBefore(days)) hours of revision before it.", .small, color: Palette.onInkMuted)
+            }
+        }
+
+        CardBox {
+            Txt("Your plan", .heading)
+            ForEach(subjects) { s in PlanRow(icon: s.symbol, tint: Palette.subject(s), title: s.name, detail: subjectSummary(s)) }
+            Rule()
+            PlanRow(icon: "clock", tint: Palette.blue, title: "\(goal) minutes a day", detail: "Reminder at \(reminder)")
+            if let a = Self.aims.first(where: { $0.id == aim }) {
+                PlanRow(icon: "flag", tint: Palette.blue, title: "Your aim", detail: a.title)
+            }
+        }
+
+        if let first = startSubject {
+            CardBox(tone: .soft) {
+                Txt("We'll start with \(first.name)", .bodyStrong)
+                Txt("It's the subject you said feels hardest, so Today puts it first.", .small, color: Palette.slate)
+            }
+        }
+
+        CardBox {
+            Txt("Each day on Today", .heading)
+            PlanRow(icon: "rectangle.on.rectangle", tint: Palette.blue, title: "A few flashcards", detail: "From your board's specification")
+            PlanRow(icon: "checkmark.circle", tint: Palette.green, title: "A few exam questions", detail: "Marked as soon as you answer")
+            PlanRow(icon: "arrow.counterclockwise", tint: Palette.red, title: "Your mistakes", detail: "They come back until you get them right")
+        }
+
+        CardBox(tone: .highlight) {
+            Txt("We never predict grades.", .bodyStrong)
+            Txt("We show what you've actually got right, topic by topic, so you know exactly what to fix next.")
         }
     }
 
@@ -189,11 +195,11 @@ struct OnboardingView: View {
         switch step {
         case .year: AppButton("Continue", disabled: year == nil, action: next)
         case .subjects: AppButton("Continue", disabled: subjects.isEmpty, action: next)
+        case .aim: AppButton("Continue", disabled: aim == nil, action: next)
         case .routine:
-            AppButton("Continue to a quick check", loading: busy) {
-                Task { if await saveBasics() { go(.check); await buildQuiz() } }
+            AppButton("Continue", loading: busy) {
+                Task { if await saveBasics() { next() } }
             }
-        case .check: AppButton("Skip the check", tone: .ghost) { go(.map) }
         case .code:
             if codeMsg?.ok == true {
                 AppButton("Continue", action: next)
@@ -218,16 +224,31 @@ struct OnboardingView: View {
         }
     }
 
-    // MARK: Actions
+    // MARK: Helpers
 
-    /// The quick check uses the subject that feels weakest (that has questions).
-    private var checkSubject: SubjectID {
-        let order: [Feel] = [.shaky, .ok, .strong]
-        let qs = subjects.filter(\.hasQuestions)
-        return qs.enumerated().sorted { a, b in
-            let fa = order.firstIndex(of: feel[a.element] ?? .ok)!, fb = order.firstIndex(of: feel[b.element] ?? .ok)!
-            return fa != fb ? fa < fb : a.offset < b.offset
-        }.first?.element ?? .maths
+    /// The science panel (course and paper) shows under the first science picked.
+    private var firstScience: SubjectID? { Self.subjects.map(\.0).first { subjects.contains($0) && $0.hasCards } }
+
+    /// The subject that feels hardest, if they rated any and one stands out.
+    private var startSubject: SubjectID? {
+        let rated = subjects.filter { $0.hasQuestions || $0.hasCards }.compactMap { s in feel[s].map { (s, $0) } }
+        guard let lowest = rated.map(\.1).min(), lowest <= 3 else { return nil }
+        return rated.first { $0.1 == lowest }?.0
+    }
+
+    private func subjectSummary(_ s: SubjectID) -> String {
+        var parts: [String] = []
+        if s == .maths { parts.append(mathsTier == "foundation" ? "Foundation" : "Higher") }
+        if s.hasCards { parts.append("\(route == "triple" ? "Separate" : "Combined"), \(sciTier == "F" ? "Foundation" : "Higher")") }
+        if s == .english { parts.append("Lessons") }
+        if let f = feel[s] { parts.append("feels \(FeelScale.labels[f - 1].lowercased())") }
+        return parts.joined(separator: ", ")
+    }
+
+    private func hoursBefore(_ days: Int) -> Int { max(1, Int((Double(days * goal) / 60).rounded())) }
+
+    private func toggleSubject(_ s: SubjectID) {
+        withAnimation(.easeOut(duration: 0.2)) { toggle(&subjects, s) }
     }
 
     private func go(_ s: Step) {
@@ -245,13 +266,17 @@ struct OnboardingView: View {
         if let i = list.firstIndex(of: value) { list.remove(at: i) } else { list.append(value) }
     }
 
+    // MARK: Actions
+
     private func saveBasics() async -> Bool {
         busy = true
         var onboarding = auth.profile?.onboarding ?? [:]
         onboarding["scienceTier"] = .string(sciTier)
-        onboarding["feel"] = .object(Dictionary(uniqueKeysWithValues: feel.map { ($0.key.rawValue, JSONValue.string($0.value.rawValue)) }))
+        onboarding["feel"] = .object(Dictionary(uniqueKeysWithValues: feel.filter { subjects.contains($0.key) }.map { ($0.key.rawValue, JSONValue.number(Double($0.value))) }))
         onboarding["markLoss"] = .from(marks)
-        onboarding["checkSubject"] = .string(checkSubject.rawValue)
+        onboarding["aim"] = .from(aim)
+        onboarding["startSubject"] = .from(startSubject?.rawValue)
+        onboarding["checkSubject"] = nil
         let err = await auth.updateProfile([
             "year_group": .from(year),
             "exam_board": .from(board?.rawValue),
@@ -266,34 +291,6 @@ struct OnboardingView: View {
         busy = false
         error = err
         return err == nil
-    }
-
-    /// One question from each of five different topics, easier ones first.
-    private func buildQuiz() async {
-        quizLoading = true
-        defer { quizLoading = false }
-        let pool = ((try? await ContentStore.shared.questions(checkSubject, profile: auth.profile)) ?? []).filter { $0.level != "Hard" }.shuffled()
-        var seen = Set<String>()
-        quiz = Array(pool.filter { seen.insert($0.topic).inserted }.prefix(5))
-        qi = 0
-        results = []
-        checkStarted = Date()
-    }
-
-    private func answer(_ r: QuestionResult) {
-        let q = quiz[qi]
-        if let uid = auth.userID {
-            Practice.recordQuestion(userID: uid, subject: checkSubject, questionID: q.id, topic: q.topic, correct: r.correct, confident: r.confident, mistake: r.mistake)
-        }
-        results.append((r, q.topic))
-        if qi + 1 < quiz.count {
-            qi += 1
-        } else {
-            if let uid = auth.userID {
-                Practice.recordSession(userID: uid, kind: .questions, subject: checkSubject, count: results.count, correct: results.filter(\.result.correct).count, seconds: Date().timeIntervalSince(checkStarted))
-            }
-            go(.map)
-        }
     }
 
     private func redeem() {
@@ -319,6 +316,132 @@ struct OnboardingView: View {
             busy = false
             if let err { error = err }
             // Once onboarded_at is set, the app switches to Today by itself.
+        }
+    }
+}
+
+// MARK: - Onboarding pieces
+
+/// A subject row that opens into its options once picked.
+private struct SubjectCard<Details: View>: View {
+    let subject: SubjectID
+    let emoji: String
+    let selected: Bool
+    let onToggle: () -> Void
+    @ViewBuilder var details: () -> Details
+
+    var body: some View {
+        let shape = RoundedRectangle(cornerRadius: Radius.md, style: .continuous)
+        VStack(alignment: .leading, spacing: 0) {
+            Button(action: onToggle) {
+                HStack(spacing: Space.sm) {
+                    Txt(emoji, .heading).frame(width: 30)
+                    Txt(subject.name, .bodyStrong).frame(maxWidth: .infinity, alignment: .leading)
+                    Tick(on: selected, square: true)
+                }
+                .padding(Space.md)
+                .frame(minHeight: 64)
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityAddTraits(selected ? .isSelected : [])
+
+            if selected {
+                VStack(alignment: .leading, spacing: Space.xs) { details() }
+                    .padding([.horizontal, .bottom], Space.md)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
+            }
+        }
+        .background(selected ? Palette.blueSoft : Palette.card, in: shape)
+        .overlay(shape.strokeBorder(selected ? Palette.blue : Palette.mist, lineWidth: 1.5))
+        .clipShape(shape)
+    }
+}
+
+/// Two or three equal-width choices, big enough to tap easily.
+private struct Segmented: View {
+    let options: [(id: String, label: String)]
+    @Binding var selection: String
+
+    var body: some View {
+        HStack(spacing: Space.xs) {
+            ForEach(options, id: \.id) { option in
+                let on = selection == option.id
+                let shape = RoundedRectangle(cornerRadius: Radius.sm, style: .continuous)
+                Button {
+                    UISelectionFeedbackGenerator().selectionChanged()
+                    selection = option.id
+                } label: {
+                    Txt(option.label, .bodyStrong, color: on ? Palette.white : Palette.ink, align: .center, lines: 1)
+                        .frame(maxWidth: .infinity, minHeight: 48)
+                        .background(on ? Palette.ink : Palette.card, in: shape)
+                        .overlay(shape.strokeBorder(on ? Palette.ink : Palette.mistStrong, lineWidth: 1.5))
+                }
+                .buttonStyle(PressStyle())
+                .accessibilityAddTraits(on ? .isSelected : [])
+            }
+        }
+    }
+}
+
+/// A five-step scale from very hard to very easy. The bar fills up to the
+/// chosen step, and the chosen word shows underneath.
+private struct FeelScale: View {
+    @Binding var value: Int?
+    let subject: String
+
+    static let labels = ["Very hard", "Hard", "OK", "Easy", "Very easy"]
+    private static let colors = [Palette.red, Palette.flame, Palette.amber, Palette.green, Palette.green]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: Space.xs) {
+            HStack(spacing: 6) {
+                ForEach(1...5, id: \.self) { level in
+                    let filled = (value ?? 0) >= level
+                    Button {
+                        UISelectionFeedbackGenerator().selectionChanged()
+                        value = level
+                    } label: {
+                        RoundedRectangle(cornerRadius: 8, style: .continuous)
+                            .fill(filled ? Self.colors[(value ?? 1) - 1] : Palette.card)
+                            .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(filled ? .clear : Palette.mistStrong, lineWidth: 1.5))
+                            .frame(maxWidth: .infinity, minHeight: 44)
+                    }
+                    .buttonStyle(PressStyle())
+                    .accessibilityLabel("\(subject): \(Self.labels[level - 1])")
+                    .accessibilityAddTraits(value == level ? .isSelected : [])
+                }
+            }
+            HStack {
+                Txt("Very hard", .caption, color: Palette.slate)
+                Spacer()
+                if let value { Txt(Self.labels[value - 1], .bodyStrong, color: Self.colors[value - 1]) }
+                Spacer()
+                Txt("Very easy", .caption, color: Palette.slate)
+            }
+        }
+    }
+}
+
+/// One line of the plan on the last page.
+private struct PlanRow: View {
+    let icon: String
+    let tint: Color
+    let title: String
+    let detail: String
+
+    var body: some View {
+        HStack(spacing: Space.sm) {
+            Image(systemName: icon)
+                .font(TextStyle.bodyStrong.font)
+                .foregroundStyle(tint)
+                .frame(width: 36, height: 36)
+                .background(tint.opacity(0.12), in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 0) {
+                Txt(title, .bodyStrong)
+                if !detail.isEmpty { Txt(detail, .small, color: Palette.slate) }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }

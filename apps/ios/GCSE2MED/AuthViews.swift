@@ -13,22 +13,20 @@ struct Wordmark: View {
     }
 }
 
-/// A topic bar on the dark welcome card.
-struct TopicBar: View {
-    let name: String
-    let value: Double
-    let color: Color
-    let label: String
+/// One line on the welcome screen saying what the app does.
+struct WelcomePoint: View {
+    let icon: String
+    let text: String
     var body: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                Txt(name, .bodyStrong, color: Palette.white)
-                Spacer()
-                Txt(label, .caption, color: color)
-            }
-            ProgressBar(value: value, color: color, track: Color(hex: 0x26335F))
+        HStack(spacing: Space.sm) {
+            Image(systemName: icon)
+                .font(TextStyle.heading.font)
+                .foregroundStyle(Palette.highlight)
+                .frame(width: 44, height: 44)
+                .background(Palette.inkSoft, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+                .accessibilityHidden(true)
+            Txt(text, .bodyStrong, color: Palette.white).frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(.vertical, Space.xs)
     }
 }
 
@@ -37,15 +35,12 @@ struct WelcomeView: View {
         Screen(background: Palette.ink) {
             Wordmark(onInk: true).padding(.top, Space.md)
             Txt("Find your weak spots. Fix them first.", .display, color: Palette.white).padding(.top, Space.xxl)
-            Txt("Flashcards and exam questions built from your exam board's specification. If you have lessons with us, your timetable, tutor and marked work are here too.", .body, color: Palette.onInkMuted)
-            VStack(spacing: 0) {
-                TopicBar(name: "Moles", value: 0.22, color: Color(hex: 0xFF6B6B), label: "Weak spot")
-                TopicBar(name: "Equilibrium", value: 0.5, color: Color(hex: 0xFFB547), label: "Getting there")
-                TopicBar(name: "Atomic structure", value: 0.9, color: Color(hex: 0x3DDC97), label: "Secure")
+            VStack(alignment: .leading, spacing: Space.md) {
+                WelcomePoint(icon: "rectangle.on.rectangle", text: "Flashcards for your exam board")
+                WelcomePoint(icon: "checkmark.circle", text: "Exam questions, marked instantly")
+                WelcomePoint(icon: "arrow.counterclockwise", text: "Mistakes come back until they stick")
             }
-            .padding(Space.md)
-            .background(Palette.inkSoft, in: RoundedRectangle(cornerRadius: Radius.xl, style: .continuous))
-            .padding(.top, Space.md)
+            .padding(.top, Space.lg)
             if !AppConfig.configured {
                 Banner(tone: .amber, text: DevPreview.available
                     ? "No Supabase settings in this build, so real sign-in is off. Tap Developer preview below to use the app with sample data, or see docs/setup.md."
