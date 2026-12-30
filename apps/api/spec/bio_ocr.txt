@@ -1,0 +1,67 @@
+ocr-b1-cells|1|B1.1|Cell structures
+ocr-b1-cells|2|B1.1|Specialised cells
+ocr-b1-cells|3|B1.1|Microscopy
+ocr-b1-cells|4|B1.1|Magnification calculations
+ocr-b1-cells|5|B1.2|DNA
+ocr-b1-cells|6|B1.2|Enzymes
+ocr-b1-cells|7|B1.3|Respiration
+ocr-b1-cells|8|B1.3|Synthesis and breakdown of molecules
+ocr-b1-cells|9|B1.4|Photosynthesis
+ocr-b1-cells|10|B1.4|Factors affecting photosynthesis
+ocr-b2-scaling|1|B2.1|Diffusion
+ocr-b2-scaling|2|B2.1|Osmosis
+ocr-b2-scaling|3|B2.1|Active transport
+ocr-b2-scaling|4|B2.1|Mitosis and the cell cycle
+ocr-b2-scaling|5|B2.1|Cell differentiation
+ocr-b2-scaling|6|B2.1|Stem cells
+ocr-b2-scaling|7|B2.2|Exchange surfaces and surface area
+ocr-b2-scaling|8|B2.2|The heart and circulation
+ocr-b2-scaling|9|B2.2|Blood vessels
+ocr-b2-scaling|10|B2.2|Blood
+ocr-b2-scaling|11|B2.2|Transport in plants
+ocr-b2-scaling|12|B2.2|Transpiration and translocation
+ocr-b3-organism|1|B3.1|The nervous system
+ocr-b3-organism|2|B3.1|Reflexes and synapses
+ocr-b3-organism|3|B3.1|The eye
+ocr-b3-organism|4|B3.1|Eye defects
+ocr-b3-organism|5|B3.1|The brain
+ocr-b3-organism|6|B3.2|The endocrine system
+ocr-b3-organism|7|B3.2|The menstrual cycle
+ocr-b3-organism|8|B3.2|Contraception
+ocr-b3-organism|9|B3.2|Tropisms and auxin
+ocr-b3-organism|10|B3.2|Uses of plant hormones
+ocr-b3-organism|11|B3.3|Homeostasis and temperature control
+ocr-b3-organism|12|B3.3|Blood glucose and diabetes
+ocr-b3-organism|13|B3.3|Water balance and the kidneys
+ocr-b3-organism|14|B3.3|ADH and negative feedback
+ocr-b4-community|1|B4.1|Ecosystems and levels of organisation
+ocr-b4-community|2|B4.1|Abiotic and biotic factors
+ocr-b4-community|3|B4.1|Interdependence
+ocr-b4-community|4|B4.1|Producers, consumers and decomposers
+ocr-b4-community|5|B4.1|Pyramids and biomass transfer
+ocr-b4-community|6|B4.1|The carbon cycle
+ocr-b4-community|7|B4.1|The nitrogen cycle
+ocr-b4-community|8|B4.1|Decomposition
+ocr-b4-community|9|B4.1|Rate of decay
+ocr-b5-genes|1|B5.1|Genomes, genes and alleles
+ocr-b5-genes|3|B5.1|Genotype, phenotype and variation
+ocr-b5-genes|4|B5.1|Mutations
+ocr-b5-genes|5|B5.1|Meiosis and sexual reproduction
+ocr-b5-genes|6|B5.1|Genetic crosses
+ocr-b5-genes|7|B5.1|Inherited disorders
+ocr-b5-genes|8|B5.1|Sex determination
+ocr-b5-genes|9|B5.1|Mendel and the history of genetics
+ocr-b5-genes|10|B5.2|Evolution by natural selection
+ocr-b5-genes|11|B5.2|Evidence for evolution
+ocr-b5-genes|12|B5.2|Darwin and Wallace
+ocr-b5-genes|13|B5.2|Classification
+ocr-b6-global|1|B6.1|Biodiversity
+ocr-b6-global|2|B6.1|Indicator species
+ocr-b6-global|3|B6.1|Maintaining biodiversity
+ocr-b6-global|4|B6.2|Food security
+ocr-b6-global|5|B6.2|Selective breeding and genetic engineering
+ocr-b6-global|6|B6.3|Health and disease
+ocr-b6-global|7|B6.3|Plant diseases and defences
+ocr-b6-global|8|B6.3|Human defences and the immune system
+ocr-b6-global|9|B6.3|Antibiotics and developing drugs
+ocr-b6-global|10|B6.3|Non-communicable diseases

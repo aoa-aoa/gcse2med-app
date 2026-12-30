@@ -1,8 +1,7 @@
 import SwiftUI
-import UIKit
 
-// The app's building blocks. Screens are made only from these, so spacing,
-// type and colour stay consistent everywhere.
+// The shared building blocks. Screens are made from these, so the whole app
+// keeps one look: soft tiles, pill buttons, big bold titles.
 
 // MARK: - Text
 
@@ -27,7 +26,7 @@ struct Txt: View {
         let t = Text(verbatim: text)
             .font(style.font)
             .tracking(style.tracking)
-            .lineSpacing(max(0, style.lineHeight - style.size * 1.3))
+            .lineSpacing(max(0, style.lineHeight - style.size * 1.2))
             .foregroundStyle(color)
             .multilineTextAlignment(align)
             .lineLimit(lines)
@@ -48,7 +47,7 @@ extension TextAlignment {
 
 // MARK: - Screen
 
-/// A screen: paper background, centred column, scrolls, optional footer pinned to the bottom.
+/// A scrolling page with an optional pinned footer (for the main button).
 struct Screen<Content: View, Footer: View>: View {
     var background: Color = Palette.paper
     var onRefresh: (() async -> Void)? = nil
@@ -95,7 +94,7 @@ extension Screen where Footer == EmptyView {
 
 // MARK: - Card
 
-enum CardTone { case white, ink, soft, highlight }
+enum CardTone { case white, ink, soft, highlight, tile }
 
 struct CardBox<Content: View>: View {
     var tone: CardTone = .white
@@ -112,6 +111,7 @@ struct CardBox<Content: View>: View {
         case .ink: Palette.ink
         case .soft: Palette.blueSoft
         case .highlight: Palette.highlightSoft
+        case .tile: Palette.tile
         }
     }
 
@@ -122,7 +122,7 @@ struct CardBox<Content: View>: View {
             .background(fill, in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
             .overlay {
                 if tone == .white && bordered {
-                    RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Palette.mist, lineWidth: 1)
+                    RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Palette.mist.opacity(0.7), lineWidth: 1)
                 }
             }
             .modifier(ShadowIf(on: tone == .white))
@@ -146,16 +146,17 @@ struct PressStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .contentShape(Rectangle())
-            .opacity(configuration.isPressed ? 0.75 : 1)
-            .scaleEffect(configuration.isPressed ? 0.99 : 1)
+            .opacity(configuration.isPressed ? 0.8 : 1)
+            .scaleEffect(configuration.isPressed ? 0.98 : 1)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
 
 // MARK: - Buttons
 
-enum ButtonTone { case primary, highlight, secondary, ghost, ghostOnInk, danger, onInk }
+enum ButtonTone { case primary, highlight, secondary, ghost, ghostOnInk, danger, onInk, dark }
 
+/// Pill buttons, 56 points tall, like Cal AI's "Continue".
 struct AppButton: View {
     let label: String
     var tone: ButtonTone = .primary
@@ -179,11 +180,12 @@ struct AppButton: View {
         switch tone {
         case .primary: (Palette.blue, Palette.white, Palette.blue)
         case .highlight: (Palette.highlight, Palette.ink, Palette.highlight)
-        case .secondary: (Palette.card, Palette.blue, Palette.mistStrong)
+        case .secondary: (Palette.tile, Palette.ink, Palette.tile)
         case .ghost: (.clear, Palette.blue, .clear)
         case .ghostOnInk: (.clear, Palette.white, .clear)
-        case .danger: (Palette.card, Palette.red, Palette.redSoft)
-        case .onInk: (Palette.white.opacity(0.1), Palette.white, Palette.white.opacity(0.25))
+        case .danger: (Palette.redSoft, Palette.red, Palette.redSoft)
+        case .onInk: (Palette.white.opacity(0.12), Palette.white, Palette.white.opacity(0.2))
+        case .dark: (Palette.ink, Palette.white, Palette.ink)
         }
     }
 
@@ -199,17 +201,17 @@ struct AppButton: View {
                 if loading {
                     ProgressView().tint(c.fg)
                 } else {
-                    if let icon { Image(systemName: icon).font(.system(size: 18, weight: .semibold)) }
-                    Text(verbatim: label).font(TextStyle.bodyStrong.font)
+                    if let icon { Image(systemName: icon).font(TextStyle.bodyStrong.font) }
+                    Text(verbatim: label).font(compact ? TextStyle.bodyStrong.font : .system(size: 17, weight: .semibold))
                 }
             }
-            .foregroundStyle(c.fg)
+            .foregroundStyle(off && tone == .primary ? Palette.white : c.fg)
             .padding(.horizontal, textOnly ? 0 : (compact ? Space.md : Space.lg))
-            .frame(minHeight: compact ? 44 : 54)
+            .frame(minHeight: compact ? 44 : 56)
             .frame(maxWidth: compact ? nil : .infinity)
-            .background(c.bg, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(c.border, lineWidth: 1.5))
-            .opacity(off ? 0.55 : 1)
+            .background(off && tone == .primary ? Palette.mistStrong : c.bg, in: Capsule())
+            .overlay(Capsule().strokeBorder(off && tone == .primary ? Palette.mistStrong : c.border, lineWidth: 1))
+            .opacity(off && tone != .primary ? 0.5 : 1)
         }
         .buttonStyle(PressStyle())
         .disabled(off)
@@ -224,46 +226,55 @@ struct Chip: View {
     var action: () -> Void = {}
 
     var body: some View {
-        Button(action: action) {
+        Button {
+            UISelectionFeedbackGenerator().selectionChanged()
+            action()
+        } label: {
             HStack(spacing: 6) {
-                if let icon { Image(systemName: icon).font(.system(size: 14, weight: .semibold)) }
-                Text(verbatim: label).font(.custom(FontName.bold, size: 14, relativeTo: .subheadline))
+                if let icon { Image(systemName: icon).font(TextStyle.small.font.weight(.semibold)) }
+                Text(verbatim: label).font(TextStyle.small.font.weight(.semibold))
             }
             .foregroundStyle(selected ? Palette.white : Palette.ink)
-            .padding(.horizontal, Space.sm)
-            .frame(minHeight: 40)
-            .background(selected ? Palette.ink : Palette.card, in: Capsule())
-            .overlay(Capsule().strokeBorder(selected ? Palette.ink : Palette.mistStrong, lineWidth: 1.5))
+            .padding(.horizontal, Space.md)
+            .frame(minHeight: 42)
+            .background(selected ? Palette.blue : Palette.tile, in: Capsule())
         }
         .buttonStyle(PressStyle())
         .accessibilityAddTraits(selected ? .isSelected : [])
     }
 }
 
-/// A large selectable row used in onboarding and settings.
+/// A large selectable tile used in onboarding and settings. Light blue when
+/// idle; solid blue with white text when picked (Cal AI's black-tile pattern
+/// in GCSE2MED blue).
 struct OptionRow: View {
     let title: String
     var subtitle: String? = nil
     var selected = false
-    var emoji: String? = nil
+    var icon: BrandGlyph? = nil
     var multi = false
     let action: () -> Void
 
     var body: some View {
-        Button(action: action) {
+        Button {
+            UISelectionFeedbackGenerator().selectionChanged()
+            action()
+        } label: {
             HStack(spacing: Space.sm) {
-                if let emoji { Txt(emoji, .heading).frame(width: 30) }
+                if let icon {
+                    BrandIcon(glyph: icon, size: 40, onBlue: selected)
+                }
                 VStack(alignment: .leading, spacing: 0) {
-                    Txt(title, .bodyStrong)
-                    if let subtitle { Txt(subtitle, .small, color: Palette.slate) }
+                    Txt(title, .bodyStrong, color: selected ? Palette.white : Palette.ink)
+                    if let subtitle { Txt(subtitle, .small, color: selected ? Palette.white.opacity(0.8) : Palette.slate) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                Tick(on: selected, square: multi)
+                if multi { Tick(on: selected, square: true, onBlue: true) }
             }
-            .padding(Space.md)
+            .padding(.horizontal, Space.md)
+            .padding(.vertical, Space.sm)
             .frame(minHeight: 64)
-            .background(selected ? Palette.blueSoft : Palette.card, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(selected ? Palette.blue : Palette.mist, lineWidth: 1.5))
+            .background(selected ? Palette.blue : Palette.tile, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
         }
         .buttonStyle(PressStyle())
         .accessibilityAddTraits(selected ? .isSelected : [])
@@ -273,12 +284,16 @@ struct OptionRow: View {
 struct Tick: View {
     let on: Bool
     var square = false
+    /// Drawn on a blue tile: white box with a blue tick.
+    var onBlue = false
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: square ? 7 : 12, style: .continuous)
         ZStack {
-            shape.fill(on ? Palette.blue : Color.clear)
-            shape.strokeBorder(on ? Palette.blue : Palette.mistStrong, lineWidth: 2)
-            if on { Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundStyle(Palette.white) }
+            shape.fill(on ? (onBlue ? Palette.white : Palette.blue) : Palette.white)
+            shape.strokeBorder(on ? Color.clear : Palette.mistStrong, lineWidth: 2)
+            if on {
+                Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundStyle(onBlue ? Palette.blue : Palette.white)
+            }
         }
         .frame(width: 24, height: 24)
     }
@@ -287,7 +302,7 @@ struct Tick: View {
 // MARK: - Inputs
 
 struct InputStyle: ViewModifier {
-    var borderColor: Color = Palette.mistStrong
+    var borderColor: Color = Palette.tile
     var style: TextStyle = .body
     func body(content: Content) -> some View {
         content
@@ -295,8 +310,8 @@ struct InputStyle: ViewModifier {
             .foregroundStyle(Palette.ink)
             .tint(Palette.blue)
             .padding(.horizontal, Space.md)
-            .frame(minHeight: 52)
-            .background(Palette.card, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
+            .frame(minHeight: 54)
+            .background(Palette.tile, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
             .overlay(RoundedRectangle(cornerRadius: Radius.md, style: .continuous).strokeBorder(borderColor, lineWidth: 1.5))
     }
 }
@@ -317,7 +332,7 @@ struct Field: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: Space.xs) {
-            Text(verbatim: label).font(.custom(FontName.bold, size: 14, relativeTo: .subheadline)).foregroundStyle(Palette.ink)
+            Text(verbatim: label).font(TextStyle.small.font.weight(.semibold)).foregroundStyle(Palette.ink)
             Group {
                 if secure {
                     SecureField(placeholder, text: $text)
@@ -335,7 +350,7 @@ struct Field: View {
             .textContentType(contentType)
             .submitLabel(onSubmit == nil ? .return : .go)
             .onSubmit { onSubmit?() }
-            .modifier(InputStyle(borderColor: error == nil ? Palette.mistStrong : Palette.red))
+            .modifier(InputStyle(borderColor: error == nil ? Palette.tile : Palette.red))
             .accessibilityLabel(label)
             if let error {
                 Txt(error, .small, color: Palette.red)
@@ -376,7 +391,7 @@ struct Tag: View {
 
     var body: some View {
         let (bg, fg): (Color, Color) = switch tone {
-        case .neutral: (Palette.mist, Palette.ink)
+        case .neutral: (Palette.tile, Palette.ink)
         case .blue: (Palette.blueSoft, Palette.blue)
         case .green: (Palette.greenSoft, Palette.green)
         case .amber: (Palette.amberSoft, Palette.amber)
@@ -401,7 +416,7 @@ struct SectionTitle: View {
             Spacer()
             if let action {
                 Button { onAction?() } label: {
-                    Text(verbatim: action).font(.custom(FontName.bold, size: 14, relativeTo: .subheadline)).foregroundStyle(Palette.blue)
+                    Text(verbatim: action).font(TextStyle.small.font.weight(.semibold)).foregroundStyle(Palette.blue)
                 }
                 .buttonStyle(PressStyle())
             }
@@ -412,6 +427,8 @@ struct SectionTitle: View {
 
 struct RowView<Right: View>: View {
     var icon: String? = nil
+    var glyph: BrandGlyph? = nil
+    var subject: SubjectID? = nil
     let title: String
     var subtitle: String? = nil
     var tint: Color = Palette.ink
@@ -420,12 +437,16 @@ struct RowView<Right: View>: View {
 
     var body: some View {
         let row = HStack(spacing: Space.sm) {
-            if let icon {
+            if let glyph {
+                BrandIcon(glyph: glyph, size: 40)
+            } else if let subject {
+                BrandIcon(subject: subject, size: 40)
+            } else if let icon {
                 Image(systemName: icon)
-                    .font(.system(size: 18, weight: .medium))
+                    .font(.system(size: 17, weight: .semibold))
                     .foregroundStyle(tint)
                     .frame(width: 40, height: 40)
-                    .background(Palette.paper, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
+                    .background(Palette.tile, in: RoundedRectangle(cornerRadius: Radius.sm, style: .continuous))
             }
             VStack(alignment: .leading, spacing: 2) {
                 Txt(title, .bodyStrong, lines: 2)
@@ -449,8 +470,10 @@ struct RowView<Right: View>: View {
 }
 
 extension RowView where Right == EmptyView {
-    init(icon: String? = nil, title: String, subtitle: String? = nil, tint: Color = Palette.ink, onPress: (() -> Void)? = nil) {
+    init(icon: String? = nil, glyph: BrandGlyph? = nil, subject: SubjectID? = nil, title: String, subtitle: String? = nil, tint: Color = Palette.ink, onPress: (() -> Void)? = nil) {
         self.icon = icon
+        self.glyph = glyph
+        self.subject = subject
         self.title = title
         self.subtitle = subtitle
         self.tint = tint
@@ -472,15 +495,17 @@ struct EmptyState: View {
 
     var body: some View {
         VStack(spacing: Space.xs) {
-            Image(systemName: icon).font(.system(size: 26)).foregroundStyle(Palette.slate)
+            Image(systemName: icon).font(.system(size: 26, weight: .semibold)).foregroundStyle(Palette.blue)
+                .frame(width: 56, height: 56)
+                .background(Palette.blueSoft, in: Circle())
             Txt(title, .bodyStrong, align: .center)
             if let message { Txt(message, .small, color: Palette.slate, align: .center) }
-            if let action { AppButton(action, tone: .secondary, compact: true) { onAction?() } }
+            if let action { AppButton(action, tone: .secondary, compact: true) { onAction?() }.padding(.top, Space.xxs) }
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, Space.xl)
         .padding(.horizontal, Space.md)
-        .overlay(RoundedRectangle(cornerRadius: Radius.lg, style: .continuous).strokeBorder(Palette.mistStrong, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
+        .background(Palette.tile.opacity(0.6), in: RoundedRectangle(cornerRadius: Radius.lg, style: .continuous))
     }
 }
 
@@ -526,18 +551,7 @@ struct Header<Right: View>: View {
 
     var body: some View {
         HStack(spacing: Space.sm) {
-            Button {
-                if let onBack { onBack() } else { dismiss() }
-            } label: {
-                Image(systemName: "chevron.left")
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(Palette.ink)
-                    .frame(width: 40, height: 40)
-                    .background(Palette.card, in: Circle())
-                    .overlay(Circle().strokeBorder(Palette.mist, lineWidth: 1))
-            }
-            .buttonStyle(PressStyle())
-            .accessibilityLabel("Back")
+            BackButton { if let onBack { onBack() } else { dismiss() } }
             if let title {
                 Txt(title, .heading, lines: 1).frame(maxWidth: .infinity, alignment: .leading)
             } else {
@@ -554,6 +568,49 @@ extension Header where Right == EmptyView {
         self.title = title
         self.onBack = onBack
         self.right = { EmptyView() }
+    }
+}
+
+/// The top of a practice round: leave, how far through, how many left.
+struct SessionBar: View {
+    let done: Int
+    let total: Int
+    var color: Color = Palette.blue
+    let onClose: () -> Void
+
+    var body: some View {
+        HStack(spacing: Space.sm) {
+            Button(action: onClose) {
+                Image(systemName: "xmark")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Palette.ink)
+                    .frame(width: 44, height: 44)
+                    .background(Palette.white, in: Circle())
+            }
+            .buttonStyle(PressStyle())
+            .accessibilityLabel("Leave this round")
+            ProgressBar(value: Double(done) / Double(max(1, total)), color: color, track: Palette.white, height: 10)
+            Text(verbatim: "\(done + 1)/\(total)")
+                .font(TextStyle.small.font.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(Palette.slate)
+        }
+    }
+}
+
+/// The round back button Cal AI uses at the top left of every step.
+struct BackButton: View {
+    let action: () -> Void
+    var body: some View {
+        Button(action: action) {
+            Image(systemName: "arrow.left")
+                .font(.system(size: 17, weight: .semibold))
+                .foregroundStyle(Palette.ink)
+                .frame(width: 44, height: 44)
+                .background(Palette.tile, in: Circle())
+        }
+        .buttonStyle(PressStyle())
+        .accessibilityLabel("Back")
     }
 }
 

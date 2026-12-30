@@ -1,0 +1,1677 @@
+[
+{
+"subject": "Maths",
+"board": "",
+"group": "Number",
+"paper": 0,
+"separate": false,
+"topics": [
+"Fractions ↔ decimals ↔ percentages",
+"Percentage increase/decrease",
+"Reverse percentages",
+"Compound interest & depreciation",
+"Standard form calculations",
+"Simplifying surds",
+"Rationalising the denominator",
+"Laws of indices",
+"Negative & fractional indices",
+"Upper & lower bounds",
+"Rounding (dp & sf) & estimation",
+"HCF, LCM & product of primes",
+"Recurring decimals ↔ fractions",
+"Product rule for counting / systematic listing"
+]
+},
+{
+"subject": "Maths",
+"board": "",
+"group": "Algebra",
+"paper": 0,
+"separate": false,
+"topics": [
+"Expanding brackets",
+"Factorising (common factor)",
+"Factorising quadratics",
+"Difference of two squares",
+"Solving linear equations",
+"Solving quadratics by factorising",
+"Quadratic formula",
+"Completing the square",
+"Simultaneous equations (linear)",
+"Simultaneous (one quadratic)",
+"Simplifying algebraic fractions",
+"Equations with algebraic fractions",
+"Changing the subject",
+"nth term (linear)",
+"nth term (quadratic)",
+"Geometric sequences",
+"Function notation f(x), fg(x), f⁻¹(x)",
+"Iteration",
+"Solving inequalities",
+"Inequalities on graphs",
+"Straight-line graphs & gradient",
+"Equation of a line",
+"Parallel & perpendicular lines",
+"Quadratic, cubic & reciprocal graphs",
+"Exponential graphs",
+"Trigonometric graphs",
+"Graph transformations",
+"Equation of a circle & tangents",
+"Algebraic proof"
+]
+},
+{
+"subject": "Maths",
+"board": "",
+"group": "Ratio & proportion",
+"paper": 0,
+"separate": false,
+"topics": [
+"Simplifying & sharing ratio",
+"Combining ratios",
+"Direct proportion",
+"Inverse proportion",
+"Best buys & exchange rates",
+"Speed, distance, time",
+"Density, mass, volume",
+"Pressure, force, area",
+"Growth & decay"
+]
+},
+{
+"subject": "Maths",
+"board": "",
+"group": "Geometry & measures",
+"paper": 0,
+"separate": false,
+"topics": [
+"Angles in parallel lines",
+"Angles in polygons",
+"Interior & exterior angles",
+"Circle theorems",
+"Pythagoras' theorem",
+"3D Pythagoras & trigonometry",
+"Trigonometry (SOHCAHTOA)",
+"Exact trig values",
+"Sine rule",
+"Cosine rule",
+"Area of a triangle (½ab sinC)",
+"Area & perimeter (compound shapes)",
+"Area of circles & sectors",
+"Arc length",
+"Volume of prisms & cylinders",
+"Volume of cones, pyramids & spheres",
+"Surface area",
+"Plans & elevations",
+"Vectors (notation & arithmetic)",
+"Vector proofs",
+"Translations",
+"Rotations",
+"Reflections",
+"Enlargements (incl. negative SF)",
+"Congruent triangles",
+"Similar shapes (lengths)",
+"Similar shapes (area & volume)",
+"Bearings",
+"Constructions",
+"Loci"
+]
+},
+{
+"subject": "Maths",
+"board": "",
+"group": "Probability",
+"paper": 0,
+"separate": false,
+"topics": [
+"Probability scale & basic probability",
+"Sample space & listing outcomes",
+"Relative frequency & expected outcomes",
+"Tree diagrams (independent)",
+"Tree diagrams (without replacement)",
+"Venn diagrams & set notation",
+"Conditional probability"
+]
+},
+{
+"subject": "Maths",
+"board": "",
+"group": "Statistics",
+"paper": 0,
+"separate": false,
+"topics": [
+"Mean, median, mode & range",
+"Averages from frequency tables",
+"Estimated mean (grouped data)",
+"Cumulative frequency graphs",
+"Box plots & comparing data",
+"Histograms & frequency density",
+"Scatter graphs & correlation",
+"Lines of best fit",
+"Time series graphs",
+"Sampling & bias",
+"Pie charts"
+]
+},
+{
+"subject": "Biology",
+"board": "AQA",
+"group": "Cell biology",
+"paper": 1,
+"separate": false,
+"topics": [
+"Animal & plant cell structures",
+"Prokaryotic vs eukaryotic cells",
+"Microscopy & magnification calculations",
+"Diffusion",
+"Osmosis (required practical)",
+"Active transport",
+"Mitosis & the cell cycle",
+"Stem cells & differentiation",
+"Culturing bacteria (required practical) (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "AQA",
+"group": "Organisation",
+"paper": 1,
+"separate": false,
+"topics": [
+"Enzymes (lock & key)",
+"Factors affecting enzymes (required practical)",
+"Digestive system & food tests",
+"The heart & blood vessels",
+"Blood components",
+"Coronary heart disease",
+"Risk factors for non-communicable disease",
+"Cancer (benign vs malignant)",
+"Plant tissues",
+"Transpiration & stomata",
+"Translocation"
+]
+},
+{
+"subject": "Biology",
+"board": "AQA",
+"group": "Infection & response",
+"paper": 1,
+"separate": false,
+"topics": [
+"Pathogens (bacteria/virus/fungi/protist)",
+"Specific diseases (measles, HIV, TMV…)",
+"Human defence systems",
+"White blood cells & immunity",
+"Vaccination",
+"Antibiotics & painkillers",
+"Drug development & trials",
+"Monoclonal antibodies (triple)",
+"Plant disease detection & defences (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "AQA",
+"group": "Bioenergetics",
+"paper": 1,
+"separate": false,
+"topics": [
+"Photosynthesis equation & rate",
+"Factors affecting photosynthesis",
+"Required practical: light intensity",
+"Uses of glucose in plants",
+"Aerobic respiration",
+"Anaerobic respiration & fermentation",
+"Metabolism & oxygen debt"
+]
+},
+{
+"subject": "Biology",
+"board": "AQA",
+"group": "Homeostasis & response",
+"paper": 2,
+"separate": false,
+"topics": [
+"Principles of homeostasis",
+"Nervous system & reflex arc",
+"The brain (triple)",
+"The eye (triple)",
+"Controlling body temperature (triple)",
+"Hormones & the endocrine system",
+"Blood glucose control & diabetes",
+"Hormones in reproduction",
+"The menstrual cycle",
+"Contraception",
+"Treating infertility",
+"Negative feedback: thyroxine/adrenaline",
+"Kidneys & osmoregulation (triple)",
+"Dialysis vs transplant (triple)",
+"Plant hormones (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "AQA",
+"group": "Inheritance & evolution",
+"paper": 2,
+"separate": false,
+"topics": [
+"DNA, genes & the genome",
+"Protein synthesis (triple)",
+"Meiosis",
+"Advantages of sexual vs asexual reproduction (triple)",
+"Genetic inheritance & Punnett squares",
+"Inherited disorders",
+"Sex determination",
+"Variation & mutation",
+"Evolution by natural selection",
+"Darwin, Wallace & the history of genetics (triple)",
+"Selective breeding",
+"Genetic engineering",
+"Cloning (triple)",
+"Evidence for evolution & fossils",
+"Extinction",
+"Antibiotic-resistant bacteria",
+"Classification"
+]
+},
+{
+"subject": "Biology",
+"board": "AQA",
+"group": "Ecology",
+"paper": 2,
+"separate": false,
+"topics": [
+"Ecosystems & levels of organisation",
+"Abiotic & biotic factors",
+"Adaptations",
+"Predator–prey cycles",
+"Required practical: quadrats & transects",
+"The carbon cycle",
+"The water cycle",
+"Decomposition (triple)",
+"Biodiversity & human impact",
+"Pollution",
+"Global warming",
+"Deforestation & land use",
+"Maintaining biodiversity",
+"Trophic levels & biomass pyramids (triple)",
+"Food security, farming & biotechnology (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "Edexcel",
+"group": "T1 Key concepts in biology",
+"paper": 3,
+"separate": false,
+"topics": [
+"Animal & plant cell structures",
+"Specialised cells",
+"Microscopy & magnification",
+"Enzymes & active sites",
+"Factors affecting enzymes (core practical)",
+"Diffusion, osmosis & active transport",
+"Food tests & energy content (core practical) (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "Edexcel",
+"group": "T2 Cells and control",
+"paper": 1,
+"separate": false,
+"topics": [
+"Mitosis & the cell cycle",
+"Cancer",
+"Growth in plants & animals",
+"Stem cells & differentiation",
+"The nervous system & reflex arc",
+"The brain & CNS (triple)",
+"The eye (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "Edexcel",
+"group": "T3 Genetics",
+"paper": 1,
+"separate": false,
+"topics": [
+"Sexual & asexual reproduction",
+"Advantages of sexual vs asexual reproduction (triple)",
+"Meiosis",
+"DNA structure & the genome",
+"Protein synthesis (triple)",
+"Genetic inheritance & Punnett squares",
+"ABO blood groups & codominance (triple)",
+"Inherited disorders",
+"Mendel & the history of genetics (triple)",
+"Variation & mutation"
+]
+},
+{
+"subject": "Biology",
+"board": "Edexcel",
+"group": "T4 Natural selection & genetic modification",
+"paper": 1,
+"separate": false,
+"topics": [
+"Evolution by natural selection",
+"Evidence for evolution & fossils",
+"Pentadactyl limb as evidence for evolution (triple)",
+"Classification",
+"Selective breeding",
+"Genetic engineering",
+"Tissue culture & cloning (triple)",
+"Agricultural solutions: fertilisers & biological control (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "Edexcel",
+"group": "T5 Health, disease & medicines",
+"paper": 1,
+"separate": false,
+"topics": [
+"Health & disease",
+"Communicable diseases & pathogens",
+"STIs & HIV",
+"Detecting & identifying plant diseases (triple)",
+"Physical & chemical plant defences (triple)",
+"Culturing microorganisms & aseptic technique (core practical) (triple)",
+"The immune system",
+"Vaccination & antibiotics",
+"Drug development & trials",
+"Monoclonal antibodies (triple)",
+"Non-communicable disease & risk factors"
+]
+},
+{
+"subject": "Biology",
+"board": "Edexcel",
+"group": "T6 Plant structures & functions",
+"paper": 2,
+"separate": false,
+"topics": [
+"Photosynthesis",
+"Factors affecting photosynthesis",
+"Transpiration & stomata",
+"Translocation",
+"Plant hormones & adaptations (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "Edexcel",
+"group": "T7 Animal coordination & homeostasis",
+"paper": 2,
+"separate": false,
+"topics": [
+"Hormones & the endocrine system",
+"Blood glucose control & diabetes",
+"The menstrual cycle",
+"Hormonal & barrier contraception",
+"Treating infertility",
+"Negative feedback: thyroxine & adrenaline",
+"Thermoregulation (triple)",
+"Kidneys & osmoregulation (triple)",
+"ADH & negative feedback (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "Edexcel",
+"group": "T8 Exchange & transport in animals",
+"paper": 2,
+"separate": false,
+"topics": [
+"Surface area : volume ratio",
+"Diffusion & gas exchange",
+"The respiratory system",
+"The circulatory system",
+"The heart & blood vessels",
+"Blood components"
+]
+},
+{
+"subject": "Biology",
+"board": "Edexcel",
+"group": "T9 Ecosystems & material cycles",
+"paper": 2,
+"separate": false,
+"topics": [
+"Ecosystems & interdependence",
+"Abiotic & biotic factors",
+"Quadrats & transects (core practical)",
+"Food chains",
+"Biomass transfer efficiency (triple)",
+"The water cycle",
+"The carbon cycle",
+"The nitrogen cycle",
+"Rate of decomposition (required practical) (triple)",
+"Indicator species & pollution monitoring (triple)",
+"Biodiversity & human impact",
+"Preserving biodiversity",
+"Food security & sustainable food production (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "OCR",
+"group": "B1 Cell level systems",
+"paper": 1,
+"separate": false,
+"topics": [
+"Animal & plant cell structures",
+"Bacterial cells",
+"Microscopy & magnification",
+"DNA & the genome",
+"Protein synthesis (triple)",
+"Enzymes & factors affecting them",
+"Aerobic & anaerobic respiration",
+"Photosynthesis & rate"
+]
+},
+{
+"subject": "Biology",
+"board": "OCR",
+"group": "B2 Scaling up",
+"paper": 1,
+"separate": false,
+"topics": [
+"Diffusion, osmosis & active transport",
+"Surface area to volume ratio",
+"Mitosis & the cell cycle",
+"Stem cells",
+"The cardiovascular system & heart",
+"Blood & blood vessels",
+"Transport & transpiration in plants"
+]
+},
+{
+"subject": "Biology",
+"board": "OCR",
+"group": "B3 Organism level systems",
+"paper": 1,
+"separate": false,
+"topics": [
+"The nervous system & reflexes",
+"The brain & the eye (triple)",
+"Hormones & the endocrine system",
+"Blood glucose control & diabetes",
+"The menstrual cycle & hormones",
+"Contraception",
+"Treating infertility",
+"Plant hormones (triple)",
+"Homeostasis",
+"Thermoregulation (triple)",
+"Kidneys & osmoregulation (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "OCR",
+"group": "B4 Community level systems",
+"paper": 2,
+"separate": false,
+"topics": [
+"Ecosystems & interdependence",
+"Sampling: quadrats & transects",
+"The carbon cycle",
+"The nitrogen cycle",
+"The water cycle",
+"Decomposition (triple)",
+"Trophic levels & biomass pyramids (triple)"
+]
+},
+{
+"subject": "Biology",
+"board": "OCR",
+"group": "B5 Genes, inheritance & selection",
+"paper": 2,
+"separate": false,
+"topics": [
+"Meiosis & sexual reproduction",
+"Advantages of sexual vs asexual reproduction (triple)",
+"Genetic inheritance & Punnett squares",
+"Mendel & the history of genetics (triple)",
+"Variation & mutation",
+"Evolution by natural selection",
+"Evidence for evolution",
+"Selective breeding"
+]
+},
+{
+"subject": "Biology",
+"board": "OCR",
+"group": "B6 Global challenges",
+"paper": 2,
+"separate": false,
+"topics": [
+"Monitoring & maintaining biodiversity",
+"Food security & farming (triple)",
+"Communicable diseases & pathogens",
+"Human defences",
+"Plant defences (triple)",
+"Detecting plant diseases (triple)",
+"Culturing microorganisms & aseptic technique (triple)",
+"The immune system & vaccination",
+"Antibiotics & drug development",
+"Monoclonal antibodies (triple)",
+"Non-communicable diseases",
+"Genetic engineering"
+]
+},
+{
+"subject": "Chemistry",
+"board": "AQA",
+"group": "Atomic structure & periodic table",
+"paper": 1,
+"separate": false,
+"topics": [
+"Atoms, elements & compounds",
+"Mixtures & separation techniques",
+"Chromatography & Rf values",
+"History of the atom",
+"Subatomic particles & mass number",
+"Electronic structure",
+"Development of the periodic table",
+"Group 1 (alkali metals)",
+"Group 7 (halogens)",
+"Group 0 (noble gases)",
+"Transition metals (triple)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "AQA",
+"group": "Bonding & structure",
+"paper": 1,
+"separate": false,
+"topics": [
+"Ionic bonding & dot-and-cross",
+"Properties of ionic compounds",
+"Covalent bonding",
+"Simple molecular substances",
+"Giant covalent (diamond/graphite/graphene)",
+"Polymers (structure)",
+"Metallic bonding",
+"Alloys",
+"States of matter & changes",
+"Nanoparticles & uses (triple)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "AQA",
+"group": "Quantitative chemistry",
+"paper": 1,
+"separate": false,
+"topics": [
+"Relative formula mass",
+"Conservation of mass & balancing",
+"The mole",
+"Reacting mass calculations",
+"Concentration of solutions",
+"Percentage yield (triple)",
+"Atom economy (triple)",
+"Moles & gas volumes (triple)",
+"Titration calculations (triple)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "AQA",
+"group": "Chemical changes",
+"paper": 1,
+"separate": false,
+"topics": [
+"Acids, bases & the pH scale",
+"Neutralisation & salts",
+"Making soluble salts (required practical)",
+"Strong vs weak acids",
+"Reactivity series",
+"Displacement reactions",
+"Extraction of metals (reduction)",
+"Electrolysis of molten compounds",
+"Electrolysis of solutions",
+"Required practical: electrolysis"
+]
+},
+{
+"subject": "Chemistry",
+"board": "AQA",
+"group": "Energy changes",
+"paper": 1,
+"separate": false,
+"topics": [
+"Exothermic & endothermic reactions",
+"Reaction profiles",
+"Required practical: temperature changes",
+"Bond energy calculations",
+"Cells, batteries & fuel cells (triple)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "AQA",
+"group": "Rates & equilibrium",
+"paper": 2,
+"separate": false,
+"topics": [
+"Measuring rate of reaction",
+"Factors affecting rate",
+"Required practical: rates",
+"Collision theory & activation energy",
+"Catalysts",
+"Reversible reactions & equilibrium",
+"Le Chatelier's principle (triple)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "AQA",
+"group": "Organic chemistry",
+"paper": 2,
+"separate": false,
+"topics": [
+"Crude oil & fractional distillation",
+"Alkanes",
+"Alkenes & addition reactions",
+"Combustion of fuels",
+"Cracking",
+"Alcohols (triple)",
+"Carboxylic acids (triple)",
+"Addition vs condensation polymers (triple)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "AQA",
+"group": "Chemical analysis",
+"paper": 2,
+"separate": false,
+"topics": [
+"Pure substances & formulations",
+"Flame tests (triple)",
+"Tests for cations & anions (triple)",
+"Tests for gases",
+"Instrumental methods (triple)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "AQA",
+"group": "Atmosphere & resources",
+"paper": 2,
+"separate": false,
+"topics": [
+"Evolution of the atmosphere",
+"Greenhouse gases & climate change",
+"Carbon footprint",
+"Atmospheric pollutants",
+"Potable water",
+"Waste water treatment",
+"Life cycle assessments & recycling",
+"Corrosion & rusting (triple)",
+"Glass, ceramics, composites & materials (triple)",
+"The Haber process (triple)",
+"NPK fertilisers (triple)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "Edexcel",
+"group": "T1 Key concepts in chemistry",
+"paper": 3,
+"separate": false,
+"topics": [
+"Atoms, elements & compounds",
+"Atomic structure & isotopes",
+"Periodic table & electronic configuration",
+"Ionic bonding",
+"Covalent bonding",
+"Metallic bonding",
+"Properties of substances",
+"The mole & reacting masses"
+]
+},
+{
+"subject": "Chemistry",
+"board": "Edexcel",
+"group": "T2 States of matter & mixtures",
+"paper": 1,
+"separate": false,
+"topics": [
+"States of matter & changes of state",
+"Pure substances & mixtures",
+"Filtration, crystallisation & distillation",
+"Chromatography & Rf",
+"Drinking water"
+]
+},
+{
+"subject": "Chemistry",
+"board": "Edexcel",
+"group": "T3 Chemical changes",
+"paper": 1,
+"separate": false,
+"topics": [
+"Acids, alkalis & pH",
+"Neutralisation & salts",
+"Making soluble salts (core practical)",
+"Solubility rules & predicting precipitates",
+"Electrolysis of molten compounds",
+"Electrolysis of solutions"
+]
+},
+{
+"subject": "Chemistry",
+"board": "Edexcel",
+"group": "T4 Extracting metals & equilibria",
+"paper": 1,
+"separate": false,
+"topics": [
+"Reactivity series",
+"Oxidation & reduction",
+"Extraction of metals",
+"Recycling & life cycle assessment",
+"Reversible reactions & equilibrium (Higher)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "Edexcel",
+"group": "T5 Separate chemistry 1",
+"paper": 1,
+"separate": true,
+"topics": [
+"Transition metals & properties",
+"Alloys & corrosion",
+"Concentration & titration (mol/dm³ calcs) (triple)",
+"Percentage yield & atom economy",
+"Molar gas volume"
+]
+},
+{
+"subject": "Chemistry",
+"board": "Edexcel",
+"group": "T6 Groups in the periodic table",
+"paper": 2,
+"separate": false,
+"topics": [
+"Group 1 alkali metals",
+"Group 7 halogens",
+"Halogen displacement",
+"Group 0 noble gases"
+]
+},
+{
+"subject": "Chemistry",
+"board": "Edexcel",
+"group": "T7 Rates of reaction & energy changes",
+"paper": 2,
+"separate": false,
+"topics": [
+"Rate of reaction & factors",
+"Collision theory & catalysts",
+"Core practical: rates",
+"Exothermic & endothermic reactions",
+"Reaction profiles",
+"Bond energy calculations"
+]
+},
+{
+"subject": "Chemistry",
+"board": "Edexcel",
+"group": "T8 Fuels & Earth science",
+"paper": 2,
+"separate": false,
+"topics": [
+"Crude oil & fractional distillation",
+"Alkanes & combustion",
+"Cracking",
+"Pollutants & incomplete combustion",
+"The early atmosphere",
+"Greenhouse gases & climate change"
+]
+},
+{
+"subject": "Chemistry",
+"board": "Edexcel",
+"group": "T9 Separate chemistry 2",
+"paper": 2,
+"separate": true,
+"topics": [
+"Tests for cations & anions",
+"Flame tests",
+"Tests for gases",
+"Instrumental methods",
+"Alkenes & addition reactions",
+"Alcohols & carboxylic acids",
+"Addition & condensation polymers",
+"Nanoparticles & bulk materials",
+"Materials: glass, ceramics, composites & polymers (triple)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "OCR",
+"group": "C1 Particles",
+"paper": 1,
+"separate": false,
+"topics": [
+"The particle model",
+"States of matter & changes of state",
+"Atomic structure & isotopes",
+"Development of the atomic model"
+]
+},
+{
+"subject": "Chemistry",
+"board": "OCR",
+"group": "C2 Elements, compounds & mixtures",
+"paper": 1,
+"separate": false,
+"topics": [
+"Purity & separating mixtures",
+"Chromatography & Rf",
+"Ionic bonding",
+"Covalent bonding",
+"Metallic bonding",
+"Structure & properties",
+"Nanoparticles (triple)",
+"Periodic table & electronic structure"
+]
+},
+{
+"subject": "Chemistry",
+"board": "OCR",
+"group": "C3 Chemical reactions",
+"paper": 1,
+"separate": false,
+"topics": [
+"Conservation of mass & equations",
+"The mole & reacting masses",
+"Acids, bases & neutralisation",
+"Making salts",
+"Electrolysis",
+"Exothermic & endothermic reactions",
+"Reaction profiles & bond energies",
+"Redox reactions"
+]
+},
+{
+"subject": "Chemistry",
+"board": "OCR",
+"group": "C4 Predicting & identifying reactions",
+"paper": 2,
+"separate": false,
+"topics": [
+"Group 1, 7 & 0 trends",
+"Reactivity series",
+"Displacement reactions",
+"Transition metals (triple)",
+"Tests for cations & anions",
+"Flame tests",
+"Tests for gases",
+"Instrumental methods (triple)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "OCR",
+"group": "C5 Monitoring & controlling reactions",
+"paper": 2,
+"separate": false,
+"topics": [
+"Rates of reaction & factors",
+"Collision theory & catalysts",
+"Concentration & titration",
+"Percentage yield & atom economy",
+"Molar gas volume calculations (triple)",
+"Reversible reactions & equilibrium",
+"Le Chatelier (triple)"
+]
+},
+{
+"subject": "Chemistry",
+"board": "OCR",
+"group": "C6 Global challenges",
+"paper": 2,
+"separate": false,
+"topics": [
+"Extraction of metals & reduction",
+"Alloys & corrosion",
+"The Haber process (triple)",
+"Fertilisers (triple)",
+"Crude oil & fractional distillation",
+"Alkanes & alkenes",
+"Cracking",
+"Polymers",
+"Alcohols & carboxylic acids (triple)",
+"Fuel cells (triple)",
+"The atmosphere & greenhouse gases",
+"Pollutants",
+"Potable water",
+"Life cycle assessment & recycling",
+"Materials: glass, ceramics, composites (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "AQA",
+"group": "Energy",
+"paper": 1,
+"separate": false,
+"topics": [
+"Energy stores & transfers",
+"Kinetic energy",
+"Gravitational PE",
+"Elastic PE",
+"Specific heat capacity (required practical)",
+"Power",
+"Efficiency",
+"Reducing energy transfers/insulation",
+"Insulation effectiveness (required practical) (triple)",
+"Energy resources (renewable/non-renewable)"
+]
+},
+{
+"subject": "Physics",
+"board": "AQA",
+"group": "Electricity",
+"paper": 1,
+"separate": false,
+"topics": [
+"Circuit symbols & diagrams",
+"Charge, current & time",
+"Potential difference & resistance",
+"I–V characteristics (required practical)",
+"Resistance of a wire (required practical)",
+"Series circuits",
+"Parallel circuits",
+"LDRs & thermistors",
+"Mains electricity (ac/dc)",
+"Plugs & wiring",
+"Electrical power & energy",
+"The National Grid",
+"Static electricity (triple)",
+"Electric fields (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "AQA",
+"group": "Particle model of matter",
+"paper": 1,
+"separate": false,
+"topics": [
+"Density (required practical)",
+"States & internal energy",
+"Specific latent heat",
+"Particle motion & gas pressure",
+"Pressure & volume (triple)",
+"Work done on a gas (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "AQA",
+"group": "Atomic structure",
+"paper": 1,
+"separate": false,
+"topics": [
+"Structure of the atom",
+"Development of the atomic model",
+"Isotopes",
+"Types of nuclear radiation",
+"Nuclear equations",
+"Half-life",
+"Contamination vs irradiation",
+"Background radiation (triple)",
+"Uses & dangers of radiation",
+"Nuclear fission (triple)",
+"Nuclear fusion (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "AQA",
+"group": "Forces",
+"paper": 2,
+"separate": false,
+"topics": [
+"Scalars & vectors",
+"Contact & non-contact forces",
+"Weight & gravity",
+"Resultant forces & free-body diagrams",
+"Resolving forces (Higher)",
+"Work done & power",
+"Forces & elasticity / Hooke's law (required practical)",
+"Moments, levers & gears (triple)",
+"Pressure in fluids (triple)",
+"Pressure & depth (triple)",
+"Atmospheric pressure (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "AQA",
+"group": "Motion",
+"paper": 2,
+"separate": false,
+"topics": [
+"Distance & displacement",
+"Speed & velocity",
+"Distance–time graphs",
+"Acceleration",
+"Velocity–time graphs",
+"Newton's first law",
+"Newton's second law (required practical)",
+"Newton's third law",
+"Stopping distance",
+"Reaction time & braking",
+"Momentum (Higher)",
+"Conservation of momentum (Higher)",
+"Momentum calculations & safety features (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "AQA",
+"group": "Waves",
+"paper": 2,
+"separate": false,
+"topics": [
+"Transverse & longitudinal waves",
+"Wave speed, frequency & wavelength",
+"Measuring waves (required practical)",
+"Reflection & refraction (triple)",
+"Sound waves (triple)",
+"Ultrasound & echo sounding (triple)",
+"The EM spectrum",
+"Properties & uses of EM waves",
+"Dangers of EM radiation",
+"Lenses & ray diagrams (triple)",
+"Visible light & colour (triple)",
+"Black body radiation (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "AQA",
+"group": "Magnetism & electromagnetism",
+"paper": 2,
+"separate": false,
+"topics": [
+"Magnets & magnetic fields",
+"Electromagnets",
+"The motor effect (Fleming's LH rule)",
+"Motor effect calculations",
+"Electric motors (Higher)",
+"Generator / dynamo effect (triple)",
+"Transformers (triple)",
+"Loudspeakers & microphones (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "AQA",
+"group": "Space physics (triple)",
+"paper": 2,
+"separate": true,
+"topics": [
+"The solar system & orbits",
+"Life cycle of stars",
+"Red-shift & the Big Bang",
+"Orbital speed & satellites"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T1 Key concepts of physics",
+"paper": 3,
+"separate": false,
+"topics": [
+"SI units & prefixes",
+"Standard form & estimation"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T2 Motion and forces",
+"paper": 1,
+"separate": false,
+"topics": [
+"Scalars & vectors",
+"Speed, velocity & acceleration",
+"Distance–time & velocity–time graphs",
+"Newton's laws",
+"Investigating force, mass & acceleration (core practical)",
+"Resultant forces",
+"Stopping distances",
+"Braking distance calculations (triple)",
+"Circular motion & centripetal force (Higher)",
+"Momentum & conservation (Higher)"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T3 Conservation of energy",
+"paper": 1,
+"separate": false,
+"topics": [
+"Energy stores & transfers",
+"Efficiency & power",
+"Energy resources"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T4 Waves",
+"paper": 1,
+"separate": false,
+"topics": [
+"Transverse & longitudinal waves",
+"Wave speed, frequency & wavelength",
+"Core practical: waves",
+"Sound & ultrasound (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T5 Light & the EM spectrum",
+"paper": 1,
+"separate": false,
+"topics": [
+"Reflection & refraction (triple)",
+"The EM spectrum",
+"Uses & dangers of EM waves",
+"Colour & lenses (triple)",
+"Black body radiation & Earth's temperature balance (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T6 Radioactivity",
+"paper": 1,
+"separate": false,
+"topics": [
+"Atomic structure & isotopes",
+"Models of the atom",
+"Types of radiation",
+"Nuclear equations",
+"Half-life",
+"Uses & dangers of radiation",
+"Medical & industrial uses of radiation (triple)",
+"Fission & fusion (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T7 Astronomy (triple)",
+"paper": 1,
+"separate": true,
+"topics": [
+"The solar system & orbits",
+"Life cycle of stars",
+"Red-shift & the expanding universe"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T8 Energy – forces doing work",
+"paper": 2,
+"separate": false,
+"topics": [
+"Work done & energy transfer",
+"Power"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T9 Forces & their effects",
+"paper": 2,
+"separate": false,
+"topics": [
+"Moments, levers & gears (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T10 Electricity & circuits",
+"paper": 2,
+"separate": false,
+"topics": [
+"Current, charge & time",
+"Potential difference & resistance",
+"Core practical: resistance",
+"Series & parallel circuits",
+"I–V characteristics",
+"Domestic electricity & power",
+"The National Grid"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T11 Static electricity (triple)",
+"paper": 2,
+"separate": true,
+"topics": [
+"Static charge & electric fields",
+"Uses & dangers of static"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T12 Magnetism & the motor effect",
+"paper": 2,
+"separate": false,
+"topics": [
+"Magnets & magnetic fields",
+"Electromagnets",
+"The motor effect & Fleming's LH rule",
+"Electric motors (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T13 Electromagnetic induction (triple)",
+"paper": 2,
+"separate": false,
+"topics": [
+"The generator effect",
+"Transformers",
+"Microphones & loudspeakers"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T14 Particle model",
+"paper": 2,
+"separate": false,
+"topics": [
+"Density (core practical)",
+"States & internal energy",
+"Specific heat capacity",
+"Specific latent heat",
+"Gas pressure & temperature (Higher)",
+"Gas pressure–volume calculations (triple)",
+"Work done on a gas (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "Edexcel",
+"group": "T15 Forces & matter",
+"paper": 2,
+"separate": false,
+"topics": [
+"Hooke's law & spring constant (core practical)",
+"Elastic & inelastic deformation",
+"Pressure in fluids (triple)",
+"Upthrust & floating (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "OCR",
+"group": "P1 Matter",
+"paper": 1,
+"separate": false,
+"topics": [
+"Particle model & density",
+"States of matter & changes of state",
+"Specific heat capacity",
+"Specific latent heat",
+"Gas pressure, atmospheric pressure & upthrust (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "OCR",
+"group": "P2 Forces",
+"paper": 1,
+"separate": false,
+"topics": [
+"Scalars & vectors",
+"Speed, velocity & acceleration",
+"Distance–time & velocity–time graphs",
+"Newton's laws",
+"Momentum (Higher)",
+"Hooke's law & springs",
+"Moments, levers & gears (triple)",
+"Hydraulics & pressure-force-area (triple)",
+"Work done & power"
+]
+},
+{
+"subject": "Physics",
+"board": "OCR",
+"group": "P3 Electricity",
+"paper": 1,
+"separate": false,
+"topics": [
+"Charge & current",
+"Potential difference & resistance",
+"Series & parallel circuits",
+"I–V characteristics",
+"Domestic electricity & power",
+"The National Grid",
+"Static electricity",
+"Electric fields (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "OCR",
+"group": "P4 Magnetism & magnetic fields",
+"paper": 1,
+"separate": false,
+"topics": [
+"Magnets & magnetic fields",
+"Electromagnets",
+"The motor effect (Fleming's LH rule)",
+"Induced potential & transformers (triple)",
+"Loudspeakers & microphones (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "OCR",
+"group": "P5 Waves in matter",
+"paper": 2,
+"separate": false,
+"topics": [
+"Transverse & longitudinal waves",
+"Wave speed, frequency & wavelength",
+"Reflection & refraction (triple)",
+"Sound & ultrasound (triple)",
+"The EM spectrum",
+"Uses & dangers of EM waves",
+"Lenses (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "OCR",
+"group": "P6 Radioactivity",
+"paper": 2,
+"separate": false,
+"topics": [
+"Atomic structure & isotopes",
+"Development of the atomic model",
+"Types of nuclear radiation",
+"Nuclear equations",
+"Half-life",
+"Uses & dangers of radiation",
+"Fission & fusion (triple)"
+]
+},
+{
+"subject": "Physics",
+"board": "OCR",
+"group": "P7 Energy",
+"paper": 2,
+"separate": false,
+"topics": [
+"Energy stores & transfers",
+"Conservation of energy",
+"Efficiency & power",
+"Energy resources",
+"Kinetic & potential energy"
+]
+},
+{
+"subject": "Physics",
+"board": "OCR",
+"group": "P8 Global challenges",
+"paper": 2,
+"separate": false,
+"topics": [
+"Using energy resources",
+"Powering Earth & the National Grid",
+"Stopping distances",
+"Stopping distance variation & force estimates (triple)",
+"Black body radiation & Earth's temperature balance (triple)",
+"The solar system & orbits (triple)",
+"Life cycle of stars (triple)",
+"Red-shift & the Big Bang (triple)"
+]
+},
+{
+"subject": "English Language",
+"board": "AQA",
+"group": "Paper 1: Creative reading & writing",
+"paper": 1,
+"separate": false,
+"topics": [
+"Q1 identifying information",
+"Q2 analysing language",
+"Q3 analysing structure",
+"Q4 evaluating texts critically",
+"Q5 descriptive writing",
+"Q5 narrative writing"
+]
+},
+{
+"subject": "English Language",
+"board": "AQA",
+"group": "Paper 2: Viewpoints & perspectives",
+"paper": 2,
+"separate": false,
+"topics": [
+"Q1 true/false statements",
+"Q2 summarising & synthesising",
+"Q3 analysing language (non-fiction)",
+"Q4 comparing viewpoints & methods",
+"Q5 writing to argue/persuade/advise"
+]
+},
+{
+"subject": "English Language",
+"board": "AQA",
+"group": "Reading skills",
+"paper": 0,
+"separate": false,
+"topics": [
+"Inference & interpretation",
+"Selecting quotations",
+"Analysing methods/techniques",
+"Zooming in on word choices"
+]
+},
+{
+"subject": "English Language",
+"board": "AQA",
+"group": "Writing skills",
+"paper": 0,
+"separate": false,
+"topics": [
+"Vocabulary & ambitious word choice",
+"Varying sentence structures",
+"Paragraphing & discourse markers",
+"Punctuation for effect",
+"Spelling accuracy",
+"Tone, register & audience"
+]
+},
+{
+"subject": "English Language",
+"board": "Edexcel",
+"group": "Paper 1: Fiction & imaginative writing",
+"paper": 1,
+"separate": false,
+"topics": [
+"Reading 19th-century fiction",
+"Language analysis",
+"Structure analysis",
+"Evaluation",
+"Imaginative writing"
+]
+},
+{
+"subject": "English Language",
+"board": "Edexcel",
+"group": "Paper 2: Non-fiction & transactional writing",
+"paper": 2,
+"separate": false,
+"topics": [
+"Reading 20th/21st-century non-fiction",
+"Retrieval & inference",
+"Language analysis",
+"Comparing two texts",
+"Transactional writing (letter/article/report)"
+]
+},
+{
+"subject": "English Language",
+"board": "Edexcel",
+"group": "Reading skills",
+"paper": 0,
+"separate": false,
+"topics": [
+"Inference & interpretation",
+"Selecting evidence",
+"Analysing methods"
+]
+},
+{
+"subject": "English Language",
+"board": "Edexcel",
+"group": "Writing skills",
+"paper": 0,
+"separate": false,
+"topics": [
+"Vocabulary for effect",
+"Sentence variety",
+"Paragraphing & structure",
+"Punctuation accuracy",
+"Spelling accuracy",
+"Tone & register"
+]
+},
+{
+"subject": "English Language",
+"board": "OCR",
+"group": "Component 1: Communicating info & ideas",
+"paper": 1,
+"separate": false,
+"topics": [
+"Non-fiction reading",
+"Synthesis & comparison",
+"Language analysis",
+"Writing for audience & purpose"
+]
+},
+{
+"subject": "English Language",
+"board": "OCR",
+"group": "Component 2: Exploring effects & impact",
+"paper": 2,
+"separate": false,
+"topics": [
+"Literature & imaginative reading",
+"Analysing effects",
+"Evaluation",
+"Imaginative/creative writing"
+]
+},
+{
+"subject": "English Language",
+"board": "OCR",
+"group": "Reading skills",
+"paper": 0,
+"separate": false,
+"topics": [
+"Inference",
+"Selecting evidence",
+"Analysing methods"
+]
+},
+{
+"subject": "English Language",
+"board": "OCR",
+"group": "Writing skills",
+"paper": 0,
+"separate": false,
+"topics": [
+"Vocabulary & word choice",
+"Sentence forms",
+"Paragraphing",
+"Punctuation",
+"Spelling",
+"Tone & register"
+]
+},
+{
+"subject": "English Language",
+"board": "WJEC / Eduqas",
+"group": "Component 1: 20th-century reading & creative writing",
+"paper": 1,
+"separate": false,
+"topics": [
+"Reading: language analysis",
+"Reading: structure",
+"Reading: evaluation",
+"Prose / creative writing"
+]
+},
+{
+"subject": "English Language",
+"board": "WJEC / Eduqas",
+"group": "Component 2: 19th & 21st-century reading & transactional writing",
+"paper": 2,
+"separate": false,
+"topics": [
+"Retrieval & inference",
+"Language analysis",
+"Comparison of two texts",
+"Proofreading / editing",
+"Transactional / persuasive writing"
+]
+},
+{
+"subject": "English Language",
+"board": "WJEC / Eduqas",
+"group": "Reading skills",
+"paper": 0,
+"separate": false,
+"topics": [
+"Inference",
+"Selecting evidence",
+"Analysing methods"
+]
+},
+{
+"subject": "English Language",
+"board": "WJEC / Eduqas",
+"group": "Writing skills",
+"paper": 0,
+"separate": false,
+"topics": [
+"Vocabulary & effect",
+"Sentence variety",
+"Paragraphing",
+"Punctuation",
+"Spelling",
+"Tone & register"
+]
+}
+]

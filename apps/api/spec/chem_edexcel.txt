@@ -1,0 +1,55 @@
+edx-key-concepts|1|1.1|Atomic structure and isotopes
+edx-key-concepts|2|1.2|The periodic table
+edx-key-concepts|3|1.3|Ionic bonding
+edx-key-concepts|4|1.4|Covalent bonding
+edx-key-concepts|5|1.5|Types of substance and their properties
+edx-key-concepts|6|1.6|Calculations involving masses
+edx-states-mixtures|1|2.1|States of matter
+edx-states-mixtures|2|2.2|Pure substances and mixtures
+edx-states-mixtures|3|2.3|Separating mixtures
+edx-states-mixtures|4|2.4|Chromatography
+edx-states-mixtures|5|2.5|Drinking water
+edx-chemical-changes|1|3.1|Acids, alkalis and pH
+edx-chemical-changes|2|3.2|Strong and weak acids
+edx-chemical-changes|3|3.3|Reactions of acids
+edx-chemical-changes|4|3.4|Making soluble salts
+edx-chemical-changes|5|3.5|Solubility and insoluble salts
+edx-chemical-changes|6|3.6|Electrolysis
+edx-extracting-equilibria|1|4.1|The reactivity series
+edx-extracting-equilibria|2|4.2|Oxidation and reduction
+edx-extracting-equilibria|3|4.3|Extracting metals
+edx-extracting-equilibria|4|4.4|Biological extraction methods
+edx-extracting-equilibria|5|4.5|Recycling and life cycle assessment
+edx-extracting-equilibria|6|4.6|Reversible reactions and equilibrium
+edx-extracting-equilibria|7|4.7|Changing the position of equilibrium
+edx-separate-1|1|5.1|Transition metals
+edx-separate-1|2|5.2|Alloys
+edx-separate-1|3|5.3|Corrosion and its prevention
+edx-separate-1|4|5.4|Uses of metals
+edx-separate-1|5|5.5|Concentration and titration calculations
+edx-separate-1|6|5.6|Percentage yield and atom economy
+edx-separate-1|7|5.7|Molar volume of gases
+edx-separate-1|8|5.8|The Haber process
+edx-separate-1|9|5.9|Fertilisers
+edx-separate-1|10|5.10|Chemical cells and fuel cells
+edx-groups|1|6.1|Group 1: the alkali metals
+edx-groups|2|6.2|Group 7: the halogens
+edx-groups|3|6.3|Group 0: the noble gases
+edx-rates-energy|1|7.1|Rates and collision theory
+edx-rates-energy|2|7.2|Catalysts
+edx-rates-energy|3|7.3|Measuring rates
+edx-rates-energy|4|7.4|Exothermic and endothermic reactions
+edx-rates-energy|5|7.5|Bond energies
+edx-fuels-earth|1|8.1|Crude oil and fractional distillation
+edx-fuels-earth|2|8.2|Alkanes and homologous series
+edx-fuels-earth|3|8.3|Combustion and pollutants
+edx-fuels-earth|4|8.4|Cracking
+edx-fuels-earth|5|8.5|The early atmosphere
+edx-fuels-earth|6|8.6|Greenhouse gases and climate change
+edx-separate-2|1|9.1|Tests for ions
+edx-separate-2|2|9.2|Instrumental methods
+edx-separate-2|3|9.3|Alkenes
+edx-separate-2|4|9.4|Polymers
+edx-separate-2|5|9.5|Alcohols
+edx-separate-2|6|9.6|Carboxylic acids
+edx-separate-2|7|9.7|Nanoparticles and bulk materials

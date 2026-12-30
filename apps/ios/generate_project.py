@@ -51,8 +51,14 @@ obj("privacy", 'isa = PBXFileReference; lastKnownFileType = text.xml; path = Pri
 obj("privacybuild", f'isa = PBXBuildFile; fileRef = {ident("privacy")};')
 obj("infoplist", 'isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>";')
 obj("secretsexample", 'isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Secrets.example.xcconfig"; sourceTree = "<group>";')
+# Flashcard diagrams: a folder reference, copied into the app as CardImages/.
+obj("cardimages", 'isa = PBXFileReference; lastKnownFileType = folder; path = CardImages; sourceTree = "<group>";')
+obj("cardimagesbuild", f'isa = PBXBuildFile; fileRef = {ident("cardimages")};')
+# Summary sheets, past paper topics and spec checklists, copied in as StudyFiles/.
+obj("studyfiles", 'isa = PBXFileReference; lastKnownFileType = folder; path = StudyFiles; sourceTree = "<group>";')
+obj("studyfilesbuild", f'isa = PBXBuildFile; fileRef = {ident("studyfiles")};')
 
-children = [ident("file:" + f.name) for f in files] + [ident("fontgroup"), ident("assets"), ident("privacy"), ident("infoplist"), ident("secretsexample")]
+children = [ident("file:" + f.name) for f in files] + [ident("fontgroup"), ident("assets"), ident("cardimages"), ident("studyfiles"), ident("privacy"), ident("infoplist"), ident("secretsexample")]
 if has_secrets:
     obj("secrets", 'isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = "Secrets.xcconfig"; sourceTree = "<group>";')
     children.append(ident("secrets"))
@@ -63,7 +69,7 @@ obj("rootgroup", f'isa = PBXGroup; children = ({ident("sourcegroup")},{ident("pr
 
 obj("sources", f'isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ({",".join(ident("build:" + f.name) for f in files)},); runOnlyForDeploymentPostprocessing = 0;')
 obj("frameworks", "isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;")
-resources = [ident("assetbuild"), ident("privacybuild")] + [ident("fontbuild:" + f.name) for f in fonts]
+resources = [ident("assetbuild"), ident("cardimagesbuild"), ident("studyfilesbuild"), ident("privacybuild")] + [ident("fontbuild:" + f.name) for f in fonts]
 obj("resources", f'isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ({",".join(resources)},); runOnlyForDeploymentPostprocessing = 0;')
 
 # Debug builds carry the content seed so Developer preview runs with no backend.

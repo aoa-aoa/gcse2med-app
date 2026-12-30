@@ -3,7 +3,7 @@ import Observation
 import UIKit
 import UserNotifications
 
-/// Notifications: the daily practice reminder (scheduled on the phone), and
+/// Notifications: the practice reminder (scheduled on the phone), and
 /// pushes for lessons, tutor messages and marks (sent by the
 /// dispatch-notifications Edge Function to the token saved in push_tokens).
 @MainActor
@@ -48,20 +48,26 @@ enum Push {
         ]])
     }
 
-    /// A nudge at the student's reminder time ("17:30"), every day. Nil turns it off.
-    static func scheduleDailyReminder(at time: String?) async {
+    /// The practice nudge the student asked for: every day, or one day a week.
+    static func scheduleReminder(for profile: Profile?) async {
+        await scheduleReminder(at: profile?.reminderTime, weekday: profile?.weeklyReminder == true ? profile?.reminderWeekday : nil)
+    }
+
+    /// A nudge at a time ("17:30"), every day or on one weekday (1 is Sunday). Nil turns it off.
+    static func scheduleReminder(at time: String?, weekday: Int? = nil) async {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: [reminderID])
         guard let time, await status() == .authorized else { return }
         let parts = time.split(separator: ":").compactMap { Int($0) }
         guard parts.count >= 2 else { return }
         let content = UNMutableNotificationContent()
-        content.title = "Time for a quick round"
-        content.body = "A few flashcards and questions keep your streak going."
+        content.title = weekday == nil ? "Time for a quick round" : "Time for this week's revision"
+        content.body = weekday == nil ? "Today's plan is ready." : "Your plan is ready when you are."
         content.sound = .default
         var when = DateComponents()
         when.hour = parts[0]
         when.minute = parts[1]
+        if let weekday { when.weekday = weekday }
         when.timeZone = Dates.london
         let request = UNNotificationRequest(identifier: reminderID, content: content, trigger: UNCalendarNotificationTrigger(dateMatching: when, repeats: true))
         try? await center.add(request)

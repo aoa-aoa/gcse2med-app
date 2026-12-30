@@ -1,56 +1,61 @@
 import SwiftUI
 
+/// GCSE2MED, with the 2 marked in highlighter (yellow on light pages).
 struct Wordmark: View {
     var onInk = false
-    var body: some View {
-        let font = Font.custom(FontName.display, size: 18, relativeTo: .headline)
-        (Text("GCSE").foregroundStyle(onInk ? Palette.white : Palette.ink)
-            + Text("2").foregroundStyle(Palette.highlight)
-            + Text("MED").foregroundStyle(onInk ? Palette.white : Palette.ink))
-            .font(font)
-            .tracking(0.2)
-            .accessibilityLabel("GCSE2MED")
-    }
-}
+    var size: CGFloat = 18
 
-/// One line on the welcome screen saying what the app does.
-struct WelcomePoint: View {
-    let icon: String
-    let text: String
     var body: some View {
-        HStack(spacing: Space.sm) {
-            Image(systemName: icon)
-                .font(TextStyle.heading.font)
-                .foregroundStyle(Palette.highlight)
-                .frame(width: 44, height: 44)
-                .background(Palette.inkSoft, in: RoundedRectangle(cornerRadius: Radius.md, style: .continuous))
-                .accessibilityHidden(true)
-            Txt(text, .bodyStrong, color: Palette.white).frame(maxWidth: .infinity, alignment: .leading)
+        let font = Font.custom(FontName.display, size: size)
+        HStack(spacing: 0) {
+            Text(verbatim: "GCSE").foregroundStyle(onInk ? Palette.white : Palette.ink)
+            Text(verbatim: "2")
+                .foregroundStyle(onInk ? Palette.highlight : Palette.ink)
+                .padding(.horizontal, size * 0.12)
+                .background(onInk ? Color.clear : Palette.highlight, in: RoundedRectangle(cornerRadius: size * 0.18, style: .continuous))
+            Text(verbatim: "MED").foregroundStyle(onInk ? Palette.white : Palette.ink)
         }
+        .font(font)
+        .tracking(0.2)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("GCSE2MED")
     }
 }
 
+/// Cal AI style: big brand, a moving phone in the middle, the promise under
+/// it, then the two buttons.
 struct WelcomeView: View {
     var body: some View {
-        Screen(background: Palette.ink) {
-            Wordmark(onInk: true).padding(.top, Space.md)
-            Txt("Find your weak spots. Fix them first.", .display, color: Palette.white).padding(.top, Space.xxl)
-            VStack(alignment: .leading, spacing: Space.md) {
-                WelcomePoint(icon: "rectangle.on.rectangle", text: "Flashcards for your exam board")
-                WelcomePoint(icon: "checkmark.circle", text: "Exam questions, marked instantly")
-                WelcomePoint(icon: "arrow.counterclockwise", text: "Mistakes come back until they stick")
-            }
-            .padding(.top, Space.lg)
+        VStack(spacing: 0) {
+            Wordmark(size: 34)
+                .padding(.top, Space.lg)
+            WelcomePhoneDemo()
+                .frame(maxHeight: 440)
+                .padding(.vertical, Space.xl)
+                .frame(maxHeight: .infinity)
+            Txt("Find your weak spots.\nFix them first.", .display, align: .center)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, Space.lg)
             if !AppConfig.configured {
                 Banner(tone: .amber, text: DevPreview.available
                     ? "No Supabase settings in this build, so real sign-in is off. Tap Developer preview below to use the app with sample data, or see docs/setup.md."
                     : "This build has no Supabase settings yet. Copy apps/ios/GCSE2MED/Secrets.example.xcconfig to Secrets.xcconfig and fill it in to sign in.")
+                    .padding(.horizontal, Space.lg)
+                    .padding(.top, Space.sm)
             }
-        } footer: {
-            NavigationLink { SignupView() } label: { ButtonLabel("Get started", tone: .highlight) }.buttonStyle(PressStyle())
-            NavigationLink { LoginView() } label: { ButtonLabel("I already have an account", tone: .ghostOnInk) }.buttonStyle(PressStyle())
-            DevPreviewButton()
+            VStack(spacing: Space.xs) {
+                NavigationLink { SignupView() } label: { ButtonLabel("Get started", tone: .primary) }.buttonStyle(PressStyle())
+                NavigationLink { LoginView() } label: { ButtonLabel("I already have an account", tone: .ghost) }.buttonStyle(PressStyle())
+                DevPreviewButton()
+            }
+            .frame(maxWidth: maxContentWidth)
+            .padding(.horizontal, Space.lg)
+            .padding(.top, Space.lg)
+            .padding(.bottom, Space.sm)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(Palette.white.ignoresSafeArea())
+        .toolbar(.hidden, for: .navigationBar)
     }
 }
 
@@ -77,7 +82,6 @@ struct LoginView: View {
         Screen {
             Header()
             Txt("Log in", .title)
-            Txt("The same account works on gcse2med.com.", .body, color: Palette.slate)
             if let error { Banner(tone: .red, text: error) }
             Field(label: "Email", text: $email, keyboard: .emailAddress, capitalization: .never, contentType: .emailAddress, autocorrect: false)
             Field(label: "Password", text: $password, secure: true, contentType: .password, onSubmit: submit)
@@ -131,8 +135,7 @@ struct SignupView: View {
             Screen {
                 Header()
                 Txt("Create your account", .title)
-                Txt("Free. Works in the app and on gcse2med.com.", .body, color: Palette.slate)
-                if let error { Banner(tone: .red, text: error) }
+                    if let error { Banner(tone: .red, text: error) }
                 Field(label: "Your name", text: $name, capitalization: .words, contentType: .name)
                 Field(label: "Email", text: $email, keyboard: .emailAddress, capitalization: .never, contentType: .emailAddress, autocorrect: false)
                 Field(label: "Password", text: $password, hint: "At least 8 characters.", secure: true, contentType: .newPassword)

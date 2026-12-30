@@ -16,7 +16,9 @@ The code is in `apps/ios/GCSE2MED/DevPreview.swift`. A Debug-only build step cop
 Use the Supabase project the website already uses. In the dashboard, open **SQL Editor** and run these files in order:
 
 1. `apps/api/migrations/0001_content.sql` creates the content tables.
-2. Every file in `apps/api/seed/`, in name order (`01_…` to `06_…`). The large ones can be pasted one at a time. Each file can be run again safely, because it updates rows that already exist.
+2. `apps/api/migrations/0002_flashcards_v2.sql` adds chapters, diagrams and spec codes for the flashcards.
+3. `apps/api/migrations/0004_student_data.sql` saves past papers and spec checklist ticks to the account. It needs the website's accounts migration first (it uses `profiles`). Until you run it, both stay on the phone. (There is no 0003: that was the XP system, now removed. If you ran it before, it does no harm.)
+4. Every file in `apps/api/seed/`, in name order (`01_…` to `07_…`). The large ones can be pasted one at a time. Each file can be run again safely.
 
 Alternatively, run them with `psql "$DATABASE_URL" -f <file>`.
 
@@ -40,7 +42,15 @@ Then run `python3 apps/ios/generate_project.py` so the project picks the file up
 
 ## 3. Updating content
 
-When the website's flashcards or questions change, run one of these:
+The Biology, Chemistry and Physics flashcards come from `apps/api/source/flashcards_v3.json`, with the spec mapping in `apps/api/spec/`. After changing either, rebuild their seeds:
+
+```sh
+python3 scripts/build-flashcards.py     # rewrites seed 01 and 04 to 07
+```
+
+Card diagrams live in the app (`apps/ios/GCSE2MED/CardImages`), not in Supabase.
+
+Exam questions come from the website. When they change, run one of these (then `build-flashcards.py` again, because this rewrites the flashcard seeds too):
 
 ```sh
 node scripts/import-content.mjs ../gcse2med-web --sql      # rewrite apps/api/seed/*.sql

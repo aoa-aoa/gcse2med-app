@@ -1,0 +1,142 @@
+# Spec sections the path groups its steps under: subject|board|code|title
+# AQA codes are the official third-level headings; OCR codes are the official sub-topics.
+chemistry|aqa|4.1.1|A simple model of the atom
+chemistry|aqa|4.1.2|The periodic table
+chemistry|aqa|4.1.3|Properties of transition metals
+chemistry|aqa|4.2.1|Chemical bonds: ionic, covalent and metallic
+chemistry|aqa|4.2.2|Bonding, structure and properties
+chemistry|aqa|4.2.3|Structure and bonding of carbon
+chemistry|aqa|4.2.4|Nanoparticles
+chemistry|aqa|4.3.1|Conservation of mass and chemical measurements
+chemistry|aqa|4.3.2|Amount of substance
+chemistry|aqa|4.3.3|Yield and atom economy
+chemistry|aqa|4.3.4|Concentrations in mol/dm³
+chemistry|aqa|4.3.5|Volumes of gases
+chemistry|aqa|4.4.1|Reactivity of metals
+chemistry|aqa|4.4.2|Reactions of acids
+chemistry|aqa|4.4.3|Electrolysis
+chemistry|aqa|4.5.1|Exothermic and endothermic reactions
+chemistry|aqa|4.5.2|Chemical cells and fuel cells
+chemistry|aqa|4.6.1|Rate of reaction
+chemistry|aqa|4.6.2|Reversible reactions and dynamic equilibrium
+chemistry|aqa|4.7.1|Carbon compounds as fuels and feedstock
+chemistry|aqa|4.7.2|Reactions of alkenes and alcohols
+chemistry|aqa|4.7.3|Synthetic and naturally occurring polymers
+chemistry|aqa|4.8.1|Purity, formulations and chromatography
+chemistry|aqa|4.8.2|Identification of common gases
+chemistry|aqa|4.8.3|Identification of ions
+chemistry|aqa|4.9.1|The Earth's atmosphere
+chemistry|aqa|4.9.2|Greenhouse gases
+chemistry|aqa|4.9.3|Atmospheric pollutants
+chemistry|aqa|4.10.1|Earth's resources and potable water
+chemistry|aqa|4.10.2|Life cycle assessment and recycling
+chemistry|aqa|4.10.3|Using materials
+chemistry|aqa|4.10.4|The Haber process and NPK fertilisers
+biology|aqa|4.1.1|Cell structure
+biology|aqa|4.1.2|Cell division
+biology|aqa|4.1.3|Transport in cells
+biology|aqa|4.2.1|Principles of organisation
+biology|aqa|4.2.2|Animal tissues, organs and organ systems
+biology|aqa|4.2.3|Plant tissues, organs and systems
+biology|aqa|4.3.1|Communicable diseases
+biology|aqa|4.3.2|Monoclonal antibodies
+biology|aqa|4.3.3|Plant disease
+biology|aqa|4.4.1|Photosynthesis
+biology|aqa|4.4.2|Respiration
+biology|aqa|4.5.1|Homeostasis
+biology|aqa|4.5.2|The human nervous system
+biology|aqa|4.5.3|Hormonal coordination in humans
+biology|aqa|4.5.4|Plant hormones
+biology|aqa|4.6.1|Reproduction
+biology|aqa|4.6.2|Variation and evolution
+biology|aqa|4.6.3|Understanding genetics and evolution
+biology|aqa|4.6.4|Classification of living organisms
+biology|aqa|4.7.1|Adaptations, interdependence and competition
+biology|aqa|4.7.2|Organisation of an ecosystem
+biology|aqa|4.7.3|Biodiversity and human interaction
+biology|aqa|4.7.4|Trophic levels in an ecosystem
+biology|aqa|4.7.5|Food production
+chemistry|ocr|C1.1|The particle model
+chemistry|ocr|C1.2|Atomic structure
+chemistry|ocr|C2.1|Purity and separating mixtures
+chemistry|ocr|C2.2|Bonding
+chemistry|ocr|C2.3|Properties of materials
+chemistry|ocr|C3.1|Introducing chemical reactions
+chemistry|ocr|C3.2|Energetics
+chemistry|ocr|C3.3|Types of chemical reactions
+chemistry|ocr|C3.4|Electrolysis
+chemistry|ocr|C4.1|Predicting chemical reactions
+chemistry|ocr|C4.2|Identifying the products of chemical reactions
+chemistry|ocr|C5.1|Monitoring chemical reactions
+chemistry|ocr|C5.2|Controlling reactions
+chemistry|ocr|C5.3|Equilibria
+chemistry|ocr|C6.1|Improving processes and products
+chemistry|ocr|C6.2|Organic chemistry
+chemistry|ocr|C6.3|Interpreting and interacting with Earth systems
+biology|ocr|B1.1|Cell structures
+biology|ocr|B1.2|What happens in cells
+biology|ocr|B1.3|Respiration
+biology|ocr|B1.4|Photosynthesis
+biology|ocr|B2.1|Supplying the cell
+biology|ocr|B2.2|The challenges of size
+biology|ocr|B3.1|Coordination and control: the nervous system
+biology|ocr|B3.2|Coordination and control: the endocrine system
+biology|ocr|B3.3|Maintaining internal environments
+biology|ocr|B4.1|Ecosystems
+biology|ocr|B5.1|Inheritance
+biology|ocr|B5.2|Natural selection and evolution
+biology|ocr|B6.1|Monitoring and maintaining the environment
+biology|ocr|B6.2|Feeding the human race
+biology|ocr|B6.3|Monitoring and maintaining health
+physics|aqa|4.1.1|Energy changes in a system
+physics|aqa|4.1.2|Conservation and dissipation of energy
+physics|aqa|4.1.3|National and global energy resources
+physics|aqa|4.2.1|Current, potential difference and resistance
+physics|aqa|4.2.2|Series and parallel circuits
+physics|aqa|4.2.3|Domestic uses and safety
+physics|aqa|4.2.4|Energy transfers
+physics|aqa|4.2.5|Static electricity
+physics|aqa|4.3.1|Changes of state and the particle model
+physics|aqa|4.3.2|Internal energy and energy transfers
+physics|aqa|4.3.3|Particle model and pressure
+physics|aqa|4.4.1|Atoms and isotopes
+physics|aqa|4.4.2|Atoms and nuclear radiation
+physics|aqa|4.4.3|Hazards and uses of radioactive emissions
+physics|aqa|4.4.4|Nuclear fission and fusion
+physics|aqa|4.5.1|Forces and their interactions
+physics|aqa|4.5.2|Work done and energy transfer
+physics|aqa|4.5.3|Forces and elasticity
+physics|aqa|4.5.4|Moments, levers and gears
+physics|aqa|4.5.5|Pressure and pressure differences in fluids
+physics|aqa|4.5.6|Forces and motion
+physics|aqa|4.5.7|Momentum
+physics|aqa|4.6.1|Waves in air, fluids and solids
+physics|aqa|4.6.2|Electromagnetic waves
+physics|aqa|4.6.3|Black body radiation
+physics|aqa|4.7.1|Permanent and induced magnetism
+physics|aqa|4.7.2|The motor effect
+physics|aqa|4.7.3|Induced potential, transformers and the National Grid
+physics|aqa|4.8.1|Solar system and life cycle of a star
+physics|aqa|4.8.2|Red-shift
+physics|ocr|P1.1|The particle model
+physics|ocr|P1.2|Changes of state
+physics|ocr|P1.3|Pressure
+physics|ocr|P2.1|Motion
+physics|ocr|P2.2|Newton's laws
+physics|ocr|P2.3|Forces in action
+physics|ocr|P3.1|Static and charge
+physics|ocr|P3.2|Simple circuits
+physics|ocr|P4.1|Magnets and magnetic fields
+physics|ocr|P4.2|Uses of magnetism
+physics|ocr|P5.1|Wave behaviour
+physics|ocr|P5.2|The electromagnetic spectrum
+physics|ocr|P5.3|Wave interactions
+physics|ocr|P6.1|Radioactive emissions
+physics|ocr|P6.2|Uses and hazards of radioactivity
+physics|ocr|P7.1|Work done
+physics|ocr|P7.2|Power and efficiency
+physics|ocr|P8.1|Physics on the move
+physics|ocr|P8.2|Powering Earth
+physics|ocr|P8.3|Beyond Earth
+physics|ocr|P9.1|Practical skills
+physics|ocr|P9.2|Using equations

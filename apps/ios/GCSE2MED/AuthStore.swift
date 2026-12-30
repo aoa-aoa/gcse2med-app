@@ -22,7 +22,8 @@ final class AuthStore {
     /// Tutors and admins skip student onboarding.
     var onboarded: Bool { profile?.onboardedAt != nil || (profile != nil && profile?.isStudent == false) }
     var isStaff: Bool { profile.map { !$0.isStudent } ?? false }
-    var showLessons: Bool { tuition?.tutored == true || isStaff }
+    /// In a GCSE2MED class (or teaching one). Everyone sees the Lessons tab; this decides what is on it.
+    var hasLessons: Bool { tuition?.tutored == true || isStaff }
 
     init() {
         session = api.session

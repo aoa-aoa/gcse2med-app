@@ -2,140 +2,75 @@ import SwiftUI
 
 // MARK: - Mistake bank
 
-/// Questions whose latest answer was wrong. Sure-but-wrong ones first.
+/// Questions whose latest answer was wrong, grouped by topic. They stay
+/// until they're answered correctly.
 struct MistakesView: View {
     @Environment(AuthStore.self) private var auth
     @Environment(Router.self) private var router
 
-    struct Wrong: Decodable, Identifiable {
+    struct Wrong: Decodable {
         var questionId: String
         var subject: String
         var topic: String
         var correct: Bool
-        var confident: Bool?
-        var mistakeType: String?
-        var answeredAt: String
-        var id: String { questionId }
     }
 
-    @State private var list: [Wrong]?
+    @State private var groups: [RevisitGroup]?
     @State private var error: String?
 
     var body: some View {
-        let groups = SubjectID.questionSubjects.compactMap { s -> (SubjectID, [Wrong])? in
-            let items = (list ?? []).filter { $0.subject == s.rawValue }
-            return items.isEmpty ? nil : (s, items)
-        }
         Screen(onRefresh: load) {
             Header(title: "Mistake bank")
-            Txt("Every question you got wrong stays here until you get it right. Ones you were sure about come first.", .body, color: Palette.slate)
             if let error { Banner(tone: .red, text: error) }
-            if list?.isEmpty == true {
-                EmptyState(icon: "checkmark.circle", title: "Nothing to fix", message: "Wrong answers from your practice land here, ready to try again.")
+            if groups?.isEmpty == true {
+                EmptyState(icon: "checkmark.circle", title: "Nothing to fix")
             }
-            ForEach(groups, id: \.0) { subject, items in
-                CardBox(spacing: 0) {
-                    HStack {
-                        Txt(subject.name, .heading)
-                        Spacer()
-                        Tag(label: "\(items.count) to fix", tone: .red)
-                    }
-                    .padding(.bottom, Space.xs)
-                    ForEach(Array(items.prefix(6).enumerated()), id: \.element.id) { i, w in
-                        if i > 0 { Rule() }
-                        RowView(
-                            title: ContentStore.shared.question(id: w.questionId)?.question ?? w.topic,
-                            subtitle: [w.topic, w.mistakeType.flatMap(MistakeType.init(rawValue:))?.name, w.confident == true ? "You were sure" : nil, Dates.relativeDay(w.answeredAt)].compactMap { $0 }.joined(separator: " · ")
-                        )
-                    }
-                    RowView(icon: "arrow.clockwise", title: "Fix \(min(items.count, 10)) now", tint: Palette.blue) {
-                        router.open(.questions(subject, ids: items.prefix(10).map(\.questionId)))
-                    }
-                }
+            ForEach(SubjectID.questionSubjects) { s in
+                let mine = (groups ?? []).filter { $0.subject == s }
+                if !mine.isEmpty { subjectCard(s, mine) }
             }
         }
         .task { await load() }
         .onChange(of: router.fullScreen) { _, now in if now == nil { Task { try? await Task.sleep(for: .seconds(1)); await load() } } }
     }
 
-    private func load() async {
-        guard let uid = auth.userID else { return }
-        await ContentStore.shared.prepare()
-        do {
-            let rows: [Wrong] = try await API.shared.from("question_attempts")
-                .select("question_id,subject,topic,correct,confident,mistake_type,answered_at")
-                .eq("user_id", uid).order("answered_at", ascending: false).limit(500).fetch()
-            var latest: [String: Wrong] = [:]
-            var order: [String] = []
-            for r in rows where latest[r.questionId] == nil {
-                latest[r.questionId] = r
-                order.append(r.questionId)
+    private func subjectCard(_ s: SubjectID, _ mine: [RevisitGroup]) -> some View {
+        let ids = Array(mine.flatMap(\.questionIDs).prefix(10))
+        return CardBox(spacing: 0) {
+            HStack(spacing: Space.sm) {
+                BrandIcon(subject: s, size: 40)
+                Txt(s.name, .heading).frame(maxWidth: .infinity, alignment: .leading)
+                AppButton("Fix \(ids.count)", compact: true) { router.open(.questions(s, ids: ids)) }
             }
-            let wrong = order.compactMap { latest[$0] }.filter { !$0.correct && $0.subject != "english" }
-            // Stable sort: sure-but-wrong first, otherwise newest first.
-            list = wrong.enumerated().sorted { a, b in
-                let (sa, sb) = (a.element.confident == true, b.element.confident == true)
-                return sa != sb ? sa : a.offset < b.offset
-            }.map(\.element)
-            error = nil
-        } catch {
-            if list == nil { self.error = "Couldn't load your mistakes. Pull down to try again." }
+            .padding(.bottom, Space.xs)
+            ForEach(mine) { g in
+                Rule()
+                RowView(title: g.topic, onPress: { router.open(.questions(s, ids: Array(g.questionIDs.prefix(10)))) }) { CountBadge(count: g.questionIDs.count) }
+            }
         }
     }
-}
 
-// MARK: - Leaderboard
-
-struct LeaderboardView: View {
-    @Environment(AuthStore.self) private var auth
-    @Environment(Router.self) private var router
-
-    struct Entry: Decodable { var rank: Flex; var username: String; var value: Flex; var isMe: Bool }
-
-    private static let metrics: [(id: String, label: String, unit: String)] = [
-        ("questions", "Questions", "answered"),
-        ("cards", "Flashcards", "reviewed"),
-        ("growth", "Topics", "topics practised"),
-    ]
-
-    @State private var metric = "questions"
-    @State private var rows: [Entry]?
-
-    var body: some View {
-        let unit = Self.metrics.first { $0.id == metric }?.unit ?? ""
-        Screen {
-            Header(title: "This week")
-            Txt("Resets every Monday. Based on effort, not grades.", .body, color: Palette.slate)
-            if auth.profile?.username == nil {
-                Banner(tone: .amber, text: "Pick a username in Settings to appear here.")
-            } else if auth.profile?.leaderboardOptOut == true {
-                Banner(text: "You've hidden yourself from leaderboards. Change it in Settings.")
-            }
-            HStack(spacing: Space.xs) {
-                ForEach(Self.metrics, id: \.id) { m in Chip(label: m.label, selected: m.id == metric) { metric = m.id } }
-            }
-            if let rows, rows.isEmpty {
-                EmptyState(icon: "trophy", title: "Nobody yet this week", message: "Practise now and you'll be first.", action: "Practise") { router.go(.practise) }
-            } else {
-                CardBox(spacing: 0) {
-                    ForEach(Array((rows ?? []).enumerated()), id: \.offset) { i, r in
-                        if i > 0 { Rule() }
-                        HStack(spacing: Space.sm) {
-                            Txt("\(r.rank.int)", .heading, align: .center).frame(width: 32)
-                            Txt(r.username + (r.isMe ? " (you)" : ""), r.isMe ? .bodyStrong : .body).frame(maxWidth: .infinity, alignment: .leading)
-                            Txt("\(r.value.int)", .bodyStrong)
-                            Txt(unit, .caption, color: Palette.slate)
-                        }
-                        .padding(.vertical, Space.sm)
-                        .padding(.horizontal, Space.sm)
-                        .background(r.isMe ? Palette.highlight : .clear, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                        .padding(.horizontal, -Space.sm)
-                    }
+    private func load() async {
+        guard let uid = auth.userID else { return }
+        do {
+            let rows: [Wrong] = try await API.shared.from("question_attempts")
+                .select("question_id,subject,topic,correct,answered_at")
+                .eq("user_id", uid).order("answered_at", ascending: false).limit(500).fetch()
+            var seen = Set<String>()
+            var out: [RevisitGroup] = []
+            for r in rows where !seen.contains(r.questionId) {
+                seen.insert(r.questionId)
+                guard !r.correct, let subject = SubjectID(rawValue: r.subject), subject.hasQuestions else { continue }
+                if let i = out.firstIndex(where: { $0.subject == subject && $0.topic == r.topic }) {
+                    out[i].questionIDs.append(r.questionId)
+                } else {
+                    out.append(RevisitGroup(subject: subject, topic: r.topic, questionIDs: [r.questionId]))
                 }
             }
-        }
-        .task(id: metric) {
-            rows = (try? await API.shared.rpc("leaderboard_week", ["p_metric": .string(metric), "p_limit": 30], as: [Entry].self)) ?? rows ?? []
+            groups = out
+            error = nil
+        } catch {
+            if groups == nil { self.error = "Couldn't load your mistakes. Pull down to try again." }
         }
     }
 }
@@ -161,11 +96,7 @@ struct JoinView: View {
     var body: some View {
         Screen {
             Header(title: "Class code")
-            VStack(alignment: .leading, spacing: Space.xs) {
-                Txt("Join your class", .title)
-                Txt("Your tutor gives you a code when you start lessons with GCSE2MED. It links this account to your class, so you see lesson times, chat with your tutor and hand in work here.", .body, color: Palette.slate)
-            }
-            Field(label: "Code", text: Binding(get: { code }, set: { code = $0.uppercased() }), placeholder: "G2M-XXXX-XXXX", capitalization: .characters, autocorrect: false, onSubmit: redeem)
+            Field(label: "The code from your tutor", text: Binding(get: { code }, set: { code = $0.uppercased() }), placeholder: "G2M-XXXX-XXXX", capitalization: .characters, autocorrect: false, onSubmit: redeem)
             if let msg { Banner(tone: msg.ok ? .green : .red, text: msg.text) }
         } footer: {
             if msg?.ok == true {
@@ -210,7 +141,7 @@ struct NotificationsView: View {
                 if unread { AppButton("Mark all read", tone: .ghost, compact: true, action: readAll) }
             }
             if rows?.isEmpty == true {
-                EmptyState(icon: "bell", title: "Nothing yet", message: "Lesson times, messages and marks from your tutor show up here.")
+                EmptyState(icon: "bell", title: "Nothing yet", message: nil)
             }
             if let rows, !rows.isEmpty {
                 CardBox(spacing: 0) {
@@ -277,10 +208,8 @@ struct PlansView: View {
     @State private var note = false
 
     private static let features = [
-        "Unlimited flashcards and exam-style questions",
-        "Your weak-spot map for every subject",
-        "Mistake bank that brings back what you got wrong",
-        "Daily plan built around your weakest topics",
+        "Unlimited flashcards",
+        "Unlimited exam questions",
     ]
 
     var body: some View {
@@ -291,7 +220,7 @@ struct PlansView: View {
             }
             VStack(alignment: .leading, spacing: Space.xs) {
                 Txt("Practise without limits", .title)
-                Txt("Free accounts get \(Usage.freeCards) flashcards and \(Usage.freeQuestions) questions a day.", .body, color: Palette.slate)
+                Txt("Free gives you \(Usage.freeCards) flashcards and \(Usage.freeQuestions) questions a day.", .body, color: Palette.slate)
             }
             CardBox {
                 ForEach(Self.features, id: \.self) { f in
@@ -303,22 +232,22 @@ struct PlansView: View {
             }
             if !auth.fullAccess {
                 VStack(spacing: Space.xs) {
-                    PlanOption(title: "Year", price: "£20", detail: "About 38p a week", tag: "Best value", selected: plan == "year") { plan = "year" }
-                    PlanOption(title: "Month", price: "£6", detail: "Billed monthly", selected: plan == "month") { plan = "month" }
+                    PlanOption(title: "Year", price: "£25", detail: "About 48p a week", tag: "Best value", selected: plan == "year") { plan = "year" }
+                    PlanOption(title: "Month", price: "£7", detail: "Billed monthly", selected: plan == "month") { plan = "month" }
                 }
             }
             if note { Banner(tone: .amber, text: "Subscriptions open when the app launches in the App Store. Until then you keep the free daily practice.") }
             CardBox(tone: .soft, onPress: { Browser.open(AppConfig.site("/book")) }) {
-                Txt("Want a tutor too?", .bodyStrong)
-                Txt("Students in GCSE2MED small-group lessons get the full app included. Tap to book a free taster.", .small, color: Palette.slate)
+                Txt("Free with GCSE2MED lessons", .bodyStrong)
+                Txt("Book a free taster", .small, color: Palette.blue)
             }
         } footer: {
             if auth.fullAccess {
                 AppButton("Done") { dismiss() }
             } else {
                 // In-app purchase goes here once the App Store products exist (see README).
-                AppButton(plan == "year" ? "Get a year for £20" : "Get a month for £6") { note = true }
-                Txt("Cancel any time in your App Store settings.", .caption, color: Palette.slate, align: .center).frame(maxWidth: .infinity)
+                AppButton(plan == "year" ? "Get a year for £25" : "Get a month for £7") { note = true }
+                AppButton("Stay on free", tone: .ghost) { dismiss() }
             }
         }
     }
@@ -363,6 +292,7 @@ private struct PlanOption: View {
 
 struct SettingsView: View {
     @Environment(AuthStore.self) private var auth
+    @Environment(Router.self) private var router
     @State private var name = ""
     @State private var username = ""
     @State private var msg: (tone: BannerTone, text: String)?
@@ -383,7 +313,7 @@ struct SettingsView: View {
             SectionTitle(title: "You")
             CardBox {
                 Field(label: "Name", text: $name, capitalization: .words, contentType: .name)
-                Field(label: "Username", text: $username, hint: "Shown on leaderboards instead of your name.", capitalization: .never, autocorrect: false)
+                Field(label: "Username", text: $username, capitalization: .never, autocorrect: false)
                 AppButton("Save", tone: .secondary, compact: true, action: saveNames)
             }
 
@@ -399,17 +329,24 @@ struct SettingsView: View {
                     }
                 }
                 Rule()
-                Txt("Exam board", .bodyStrong)
-                Flow {
-                    ForEach(Board.allCases, id: \.self) { b in
-                        Chip(label: b.name, selected: p?.examBoard == b.rawValue) { save(["exam_board": .string(b.rawValue)]) }
+                Txt("Exam boards", .bodyStrong)
+                ForEach(subjects.isEmpty ? [SubjectID.maths] : subjects) { s in
+                    VStack(alignment: .leading, spacing: 6) {
+                        Txt(s.name, .small, color: Palette.slate)
+                        Segmented(options: Board.allCases.map { ($0.rawValue, $0.name) },
+                                  selection: Binding(get: { (p?.board(for: s) ?? .aqa).rawValue }, set: { setBoard($0, for: s) }))
                     }
                 }
                 Rule()
-                Txt("Science", .bodyStrong)
+                Txt("Science course", .bodyStrong)
                 Flow {
                     Chip(label: "Combined", selected: p?.scienceRoute == "combined") { save(["science_route": "combined"]) }
-                    Chip(label: "Triple", selected: p?.scienceRoute == "triple") { save(["science_route": "triple"]) }
+                    Chip(label: "Separate", selected: p?.scienceRoute == "triple") { save(["science_route": "triple"]) }
+                }
+                Txt("Science paper", .bodyStrong)
+                Flow {
+                    Chip(label: "Foundation", selected: p?.scienceHigher == false) { setScienceTier("F") }
+                    Chip(label: "Higher", selected: p?.scienceHigher != false) { setScienceTier("H") }
                 }
                 Txt("Maths paper", .bodyStrong)
                 Flow {
@@ -418,17 +355,25 @@ struct SettingsView: View {
                 }
             }
 
+            SectionTitle(title: "Next exam")
+            CardBox(spacing: 0) {
+                RowView(glyph: .target, title: p?.examTarget.title ?? "Set a date", subtitle: p?.firstExam.map { Dates.formatLongDay(Dates.iso($0)) }) { router.open(.examDate) }
+            }
+
             SectionTitle(title: "Reminders")
             CardBox {
                 Toggle(isOn: Binding(get: { pushOn }, set: { on in on ? turnOnPush() : (msg = (.green, "To turn notifications off, use your phone's Settings.")) })) {
                     VStack(alignment: .leading, spacing: 0) {
                         Txt("Notifications on this phone", .bodyStrong)
-                        Txt("Lesson times, messages from your tutor, marks.", .small, color: Palette.slate)
                     }
                 }
                 .tint(Palette.blue)
                 Rule()
-                Txt("Daily practice reminder", .bodyStrong)
+                Txt("Practice reminder", .bodyStrong)
+                if p?.reminderTime != nil {
+                    Segmented(options: [("daily", "Every day"), ("weekly", "Once a week")],
+                              selection: Binding(get: { p?.weeklyReminder == true ? "weekly" : "daily" }, set: setRepeat), track: Palette.tile)
+                }
                 Flow {
                     Chip(label: "Off", selected: p?.reminderTime == nil) { setReminder(nil) }
                     ForEach(Self.times, id: \.self) { t in
@@ -437,20 +382,9 @@ struct SettingsView: View {
                 }
             }
 
-            SectionTitle(title: "Privacy")
-            CardBox {
-                Toggle(isOn: Binding(get: { p?.leaderboardOptOut != true }, set: { save(["leaderboard_opt_out": .bool(!$0)]) })) {
-                    VStack(alignment: .leading, spacing: 0) {
-                        Txt("Show me on leaderboards", .bodyStrong)
-                        Txt("Only your username is shown, never your name.", .small, color: Palette.slate)
-                    }
-                }
-                .tint(Palette.blue)
-            }
-
             SectionTitle(title: "Delete account")
             CardBox {
-                Txt("This deletes your account, progress, messages and any work you've handed in, in the app and on the website. If you pay for the app, cancel the subscription in your App Store settings too.")
+                Txt("Deletes everything, here and on the website. If you pay for the app, cancel it in your App Store settings too.")
                 Field(label: "Type DELETE to confirm", text: $confirmText, capitalization: .characters, autocorrect: false)
                 AppButton("Delete my account", tone: .danger, loading: deleting, disabled: confirmText.trimmingCharacters(in: .whitespaces) != "DELETE") { askDelete = true }
             }
@@ -475,6 +409,25 @@ struct SettingsView: View {
         }
     }
 
+    /// Each subject keeps its own board (in the onboarding answers); the
+    /// profile's main board follows the first science, for the website.
+    private func setBoard(_ raw: String, for subject: SubjectID) {
+        var onboarding = auth.profile?.onboarding ?? [:]
+        var boards = onboarding["boards"]?.objectValue ?? [:]
+        boards[subject.rawValue] = .string(raw)
+        onboarding["boards"] = .object(boards)
+        var patch: Row = ["onboarding": .object(onboarding)]
+        let first = auth.profile?.subjectIDs.first(where: \.hasCards) ?? auth.profile?.subjectIDs.first
+        if first == nil || first == subject { patch["exam_board"] = .string(raw) }
+        save(patch)
+    }
+
+    private func setScienceTier(_ tier: String) {
+        var onboarding = auth.profile?.onboarding ?? [:]
+        onboarding["scienceTier"] = .string(tier)
+        save(["onboarding": .object(onboarding)])
+    }
+
     private func saveNames() {
         let u = username.trimmingCharacters(in: .whitespaces).lowercased()
         if !u.isEmpty && u.range(of: "^[a-z0-9._]{3,20}$", options: .regularExpression) == nil {
@@ -486,8 +439,22 @@ struct SettingsView: View {
     }
 
     private func setReminder(_ time: String?) {
-        save(["reminder_time": .from(time)])
-        Task { await Push.scheduleDailyReminder(at: time) }
+        saveReminder(["reminder_time": .from(time)])
+    }
+
+    /// Weekly reminders come on the day picked in onboarding (Sunday if none was).
+    private func setRepeat(_ how: String) {
+        var onboarding = auth.profile?.onboarding ?? [:]
+        onboarding["reminderRepeat"] = .string(how)
+        saveReminder(["onboarding": .object(onboarding)])
+    }
+
+    private func saveReminder(_ patch: Row) {
+        Task {
+            let err = await auth.updateProfile(patch)
+            msg = err.map { (.red, $0) } ?? (.green, "Saved.")
+            await Push.scheduleReminder(for: auth.profile)
+        }
     }
 
     private func turnOnPush() {
@@ -497,7 +464,7 @@ struct SettingsView: View {
             if r == .denied { msg = (.red, "Notifications are off for GCSE2MED. Turn them on in your phone's Settings.") }
             if r == .ok {
                 msg = (.green, "Notifications are on for this phone.")
-                await Push.scheduleDailyReminder(at: auth.profile?.reminderTime.map { String($0.prefix(5)) })
+                await Push.scheduleReminder(for: auth.profile)
             }
         }
     }

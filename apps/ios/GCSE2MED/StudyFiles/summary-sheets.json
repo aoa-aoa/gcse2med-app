@@ -1,0 +1,569 @@
+[
+ {
+  "subject": "chemistry",
+  "board": "aqa",
+  "file": "chemistry-aqa.pdf",
+  "pages": [
+   {
+    "page": 1,
+    "title": "Atomic Structure",
+    "detail": ""
+   },
+   {
+    "page": 2,
+    "title": "The Periodic Table",
+    "detail": ""
+   },
+   {
+    "page": 3,
+    "title": "Bonding & Structure",
+    "detail": ""
+   },
+   {
+    "page": 4,
+    "title": "Quantitative Chemistry",
+    "detail": ""
+   },
+   {
+    "page": 5,
+    "title": "Chemical Changes",
+    "detail": ""
+   },
+   {
+    "page": 6,
+    "title": "Energy Changes",
+    "detail": ""
+   },
+   {
+    "page": 7,
+    "title": "Rate & Extent of Chemical Change",
+    "detail": ""
+   },
+   {
+    "page": 8,
+    "title": "Organic Chemistry",
+    "detail": ""
+   },
+   {
+    "page": 9,
+    "title": "Chemical Analysis",
+    "detail": ""
+   },
+   {
+    "page": 10,
+    "title": "Chemistry of the Atmosphere",
+    "detail": ""
+   },
+   {
+    "page": 11,
+    "title": "Using Resources",
+    "detail": ""
+   }
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "board": "edexcel",
+  "file": "chemistry-edexcel.pdf",
+  "pages": [
+   {
+    "page": 1,
+    "title": "Atomic Structure & Periodic Table",
+    "detail": ""
+   },
+   {
+    "page": 2,
+    "title": "Bonding & Structure",
+    "detail": ""
+   },
+   {
+    "page": 3,
+    "title": "Formulae, Equations & Masses",
+    "detail": ""
+   },
+   {
+    "page": 4,
+    "title": "Moles & Quantitative Analysis",
+    "detail": ""
+   },
+   {
+    "page": 5,
+    "title": "States of Matter & Mixtures",
+    "detail": ""
+   },
+   {
+    "page": 6,
+    "title": "Acids, Bases & Salts",
+    "detail": ""
+   },
+   {
+    "page": 7,
+    "title": "Electrolysis & Cells",
+    "detail": ""
+   },
+   {
+    "page": 8,
+    "title": "Extracting Metals, Alloys & Corrosion",
+    "detail": ""
+   },
+   {
+    "page": 9,
+    "title": "Equilibria, Haber Process & Fertilisers",
+    "detail": ""
+   },
+   {
+    "page": 10,
+    "title": "Groups in the Periodic Table",
+    "detail": ""
+   },
+   {
+    "page": 11,
+    "title": "Rates of Reaction",
+    "detail": ""
+   },
+   {
+    "page": 12,
+    "title": "Energy Changes",
+    "detail": ""
+   },
+   {
+    "page": 13,
+    "title": "Fuels & Hydrocarbons",
+    "detail": ""
+   },
+   {
+    "page": 14,
+    "title": "Earth & Atmosphere",
+    "detail": ""
+   },
+   {
+    "page": 15,
+    "title": "Tests for Ions & Analysis",
+    "detail": ""
+   },
+   {
+    "page": 16,
+    "title": "Organic Chemistry",
+    "detail": ""
+   },
+   {
+    "page": 17,
+    "title": "Polymers, Nanoparticles & Materials",
+    "detail": ""
+   }
+  ]
+ },
+ {
+  "subject": "chemistry",
+  "board": "ocr",
+  "file": "chemistry-ocr.pdf",
+  "pages": [
+   {
+    "page": 1,
+    "title": "C1 Particles",
+    "detail": ""
+   },
+   {
+    "page": 2,
+    "title": "C2.1 Purity and Separating Mixtures",
+    "detail": ""
+   },
+   {
+    "page": 3,
+    "title": "C2.2 Bonding",
+    "detail": ""
+   },
+   {
+    "page": 4,
+    "title": "C2.3 Properties of Materials",
+    "detail": ""
+   },
+   {
+    "page": 5,
+    "title": "C3.1 Introducing Chemical Reactions",
+    "detail": ""
+   },
+   {
+    "page": 6,
+    "title": "C3.2 Energetics",
+    "detail": ""
+   },
+   {
+    "page": 7,
+    "title": "C3.3 Types of Chemical Reactions",
+    "detail": ""
+   },
+   {
+    "page": 8,
+    "title": "C3.4 Electrolysis",
+    "detail": ""
+   },
+   {
+    "page": 9,
+    "title": "C4.1 Predicting Chemical Reactions",
+    "detail": ""
+   },
+   {
+    "page": 10,
+    "title": "C4.2 Identifying the Products of Chemical Reactions",
+    "detail": ""
+   },
+   {
+    "page": 11,
+    "title": "C5.1 Monitoring Chemical Reactions",
+    "detail": ""
+   },
+   {
+    "page": 12,
+    "title": "C5.2 Controlling Reactions",
+    "detail": ""
+   },
+   {
+    "page": 13,
+    "title": "C5.3 Equilibria",
+    "detail": ""
+   },
+   {
+    "page": 14,
+    "title": "C6.1 Improving Processes and Products (1 of 2)",
+    "detail": ""
+   },
+   {
+    "page": 15,
+    "title": "C6.1 Improving Processes and Products (2 of 2)",
+    "detail": ""
+   },
+   {
+    "page": 16,
+    "title": "C6.2 Organic Chemistry (1 of 3)",
+    "detail": ""
+   },
+   {
+    "page": 17,
+    "title": "C6.2 Organic Chemistry (2 of 3)",
+    "detail": ""
+   },
+   {
+    "page": 18,
+    "title": "C6.2 Organic Chemistry (3 of 3)",
+    "detail": ""
+   },
+   {
+    "page": 19,
+    "title": "C6.3 Interpreting and Interacting with Earth Systems",
+    "detail": ""
+   },
+   {
+    "page": 20,
+    "title": "C7 Practical Skills",
+    "detail": ""
+   }
+  ]
+ },
+ {
+  "subject": "biology",
+  "board": "aqa",
+  "file": "biology-aqa.pdf",
+  "pages": [
+   {
+    "page": 1,
+    "title": "Cell Biology (part 1)",
+    "detail": ""
+   },
+   {
+    "page": 2,
+    "title": "Cell Biology (part 2)",
+    "detail": ""
+   },
+   {
+    "page": 3,
+    "title": "Organisation (part 1)",
+    "detail": ""
+   },
+   {
+    "page": 4,
+    "title": "Organisation (part 2)",
+    "detail": ""
+   },
+   {
+    "page": 5,
+    "title": "Infection & Response (part 1)",
+    "detail": ""
+   },
+   {
+    "page": 6,
+    "title": "Infection & Response (part 2)",
+    "detail": ""
+   },
+   {
+    "page": 7,
+    "title": "Bioenergetics (part 1)",
+    "detail": ""
+   },
+   {
+    "page": 8,
+    "title": "Bioenergetics (part 2)",
+    "detail": ""
+   },
+   {
+    "page": 9,
+    "title": "Homeostasis & Response (part 1)",
+    "detail": ""
+   },
+   {
+    "page": 10,
+    "title": "Homeostasis & Response (part 2)",
+    "detail": ""
+   },
+   {
+    "page": 11,
+    "title": "Homeostasis & Response (part 3)",
+    "detail": ""
+   },
+   {
+    "page": 12,
+    "title": "Inheritance, Variation & Evolution (part 1)",
+    "detail": ""
+   },
+   {
+    "page": 13,
+    "title": "Inheritance, Variation & Evolution (part 2)",
+    "detail": ""
+   },
+   {
+    "page": 14,
+    "title": "Inheritance, Variation & Evolution (part 3)",
+    "detail": ""
+   },
+   {
+    "page": 15,
+    "title": "Ecology (part 1)",
+    "detail": ""
+   },
+   {
+    "page": 16,
+    "title": "Ecology (part 2)",
+    "detail": ""
+   },
+   {
+    "page": 17,
+    "title": "Ecology (part 3)",
+    "detail": ""
+   }
+  ]
+ },
+ {
+  "subject": "biology",
+  "board": "edexcel",
+  "file": "biology-edexcel.pdf",
+  "pages": [
+   {
+    "page": 1,
+    "title": "Key concepts in biology",
+    "detail": "Cells, microscopy & enzymes"
+   },
+   {
+    "page": 2,
+    "title": "Key concepts in biology",
+    "detail": "Practicals, energy & transport"
+   },
+   {
+    "page": 3,
+    "title": "Cells and control",
+    "detail": "Cell division, growth & stem cells"
+   },
+   {
+    "page": 4,
+    "title": "Cells and control",
+    "detail": "Nervous system, brain & eye"
+   },
+   {
+    "page": 5,
+    "title": "Genetics",
+    "detail": "Reproduction, DNA & key terms"
+   },
+   {
+    "page": 6,
+    "title": "Genetics",
+    "detail": "Inheritance"
+   },
+   {
+    "page": 7,
+    "title": "Genetics",
+    "detail": "Protein synthesis, variation & the genome"
+   },
+   {
+    "page": 8,
+    "title": "Natural selection & genetic modification",
+    "detail": "Evolution & classification"
+   },
+   {
+    "page": 9,
+    "title": "Natural selection & genetic modification",
+    "detail": "Breeding & genetic engineering"
+   },
+   {
+    "page": 10,
+    "title": "Health, disease & medicines",
+    "detail": "Infection"
+   },
+   {
+    "page": 11,
+    "title": "Health, disease & medicines",
+    "detail": "Defence & immunity"
+   },
+   {
+    "page": 12,
+    "title": "Health, disease & medicines",
+    "detail": "Medicines & lifestyle"
+   },
+   {
+    "page": 13,
+    "title": "Plant structures & their functions",
+    "detail": "Photosynthesis"
+   },
+   {
+    "page": 14,
+    "title": "Plant structures & their functions",
+    "detail": "Transport in plants"
+   },
+   {
+    "page": 15,
+    "title": "Plant structures & their functions",
+    "detail": "Adaptations & hormones"
+   },
+   {
+    "page": 16,
+    "title": "Animal coordination, control & homeostasis",
+    "detail": "Hormones & blood glucose"
+   },
+   {
+    "page": 17,
+    "title": "Animal coordination, control & homeostasis",
+    "detail": "Reproduction & temperature"
+   },
+   {
+    "page": 18,
+    "title": "Animal coordination, control & homeostasis",
+    "detail": "Kidneys, water balance & homeostasis"
+   },
+   {
+    "page": 19,
+    "title": "Exchange & transport in animals",
+    "detail": "Exchange, blood & vessels"
+   },
+   {
+    "page": 20,
+    "title": "Exchange & transport in animals",
+    "detail": "Heart & respiration"
+   },
+   {
+    "page": 21,
+    "title": "Ecosystems & material cycles",
+    "detail": "Communities & fieldwork"
+   },
+   {
+    "page": 22,
+    "title": "Ecosystems & material cycles",
+    "detail": "Energy, humans & biodiversity"
+   },
+   {
+    "page": 23,
+    "title": "Ecosystems & material cycles",
+    "detail": "Material cycles & decay"
+   }
+  ]
+ },
+ {
+  "subject": "biology",
+  "board": "ocr",
+  "file": "biology-ocr.pdf",
+  "pages": [
+   {
+    "page": 1,
+    "title": "Cell level systems",
+    "detail": "Cells, microscopy & DNA"
+   },
+   {
+    "page": 2,
+    "title": "Cell level systems",
+    "detail": "Enzymes, respiration & molecules"
+   },
+   {
+    "page": 3,
+    "title": "Cell level systems",
+    "detail": "Photosynthesis"
+   },
+   {
+    "page": 4,
+    "title": "Scaling up",
+    "detail": "Cells: transport, division & stem cells"
+   },
+   {
+    "page": 5,
+    "title": "Scaling up",
+    "detail": "Exchange, circulation & the heart"
+   },
+   {
+    "page": 6,
+    "title": "Scaling up",
+    "detail": "Blood & plant transport"
+   },
+   {
+    "page": 7,
+    "title": "Organism level systems",
+    "detail": "Nervous system, eye & brain"
+   },
+   {
+    "page": 8,
+    "title": "Organism level systems",
+    "detail": "Hormones, reproduction & plant hormones"
+   },
+   {
+    "page": 9,
+    "title": "Organism level systems",
+    "detail": "Homeostasis & the kidney"
+   },
+   {
+    "page": 10,
+    "title": "Community level systems",
+    "detail": "Cycles, decomposition & levels of organisation"
+   },
+   {
+    "page": 11,
+    "title": "Community level systems",
+    "detail": "Communities, food webs & biomass"
+   },
+   {
+    "page": 12,
+    "title": "Genes, inheritance & selection",
+    "detail": "Terms, genome, variation & meiosis"
+   },
+   {
+    "page": 13,
+    "title": "Genes, inheritance & selection",
+    "detail": "Inheritance & natural selection"
+   },
+   {
+    "page": 14,
+    "title": "Global challenges",
+    "detail": "Environment & food"
+   },
+   {
+    "page": 15,
+    "title": "Global challenges",
+    "detail": "Genetic engineering, disease & defences"
+   },
+   {
+    "page": 16,
+    "title": "Global challenges",
+    "detail": "Immunity, medicines & non-communicable disease"
+   },
+   {
+    "page": 17,
+    "title": "Practical skills (B7)",
+    "detail": ""
+   }
+  ]
+ }
+]

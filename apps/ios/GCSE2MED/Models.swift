@@ -21,6 +21,9 @@ enum SubjectID: String, Codable, CaseIterable, Hashable, Identifiable {
     /// Subjects with exam-style questions.
     static let questionSubjects: [SubjectID] = [.maths, .biology, .chemistry, .physics]
 
+    /// "Biology (Combined)" and "Biology" both find biology.
+    static func named(_ name: String) -> SubjectID? { allCases.first { name.hasPrefix($0.name) } }
+
     var hasCards: Bool { Self.cardSubjects.contains(self) }
     var hasQuestions: Bool { Self.questionSubjects.contains(self) }
 
@@ -70,13 +73,31 @@ struct Profile: Codable, Equatable {
     var firstExamDate: String?
     var dailyGoalMinutes: Int?
     var reminderTime: String?
-    var leaderboardOptOut: Bool?
     var onboarding: [String: JSONValue]?
     var onboardedAt: String?
 
     var isStudent: Bool { role == "student" }
     var subjectIDs: [SubjectID] { (subjects ?? []).compactMap(SubjectID.init(rawValue:)) }
     var board: Board { examBoard.flatMap(Board.init(rawValue:)) ?? .aqa }
+
+    /// Each subject can follow its own board (a private candidate might sit
+    /// AQA Biology and Edexcel Chemistry). Stored in the onboarding answers;
+    /// falls back to the profile's main board.
+    func board(for subject: SubjectID) -> Board {
+        if let raw = onboarding?["boards"]?.objectValue?[subject.rawValue]?.stringValue, let b = Board(rawValue: raw) { return b }
+        return board
+    }
+
+    /// Foundation or Higher for one subject. Sciences share one tier.
+    func higher(for subject: SubjectID) -> Bool {
+        subject == .maths ? mathsHigher : scienceHigher
+    }
+
+    /// The student's first exam as a date (9am on the day, UK time).
+    var firstExam: Date? {
+        guard let s = firstExamDate, s.count >= 10 else { return nil }
+        return Dates.parse(String(s.prefix(10)) + "T09:00:00Z")
+    }
     var isTriple: Bool { scienceRoute == "triple" }
     /// Science tier lives in the onboarding answers; Higher unless they chose Foundation.
     var scienceHigher: Bool { onboarding?["scienceTier"]?.stringValue != "F" }
@@ -346,6 +367,7 @@ enum JSONValue: Codable, Hashable {
     var arrayValue: [JSONValue]? { if case .array(let a) = self { a } else { nil } }
     var objectValue: [String: JSONValue]? { if case .object(let o) = self { o } else { nil } }
     var boolValue: Bool? { if case .bool(let b) = self { b } else { nil } }
+    var doubleValue: Double? { if case .number(let d) = self { d } else { nil } }
 }
 
 extension JSONValue: ExpressibleByStringLiteral, ExpressibleByIntegerLiteral, ExpressibleByBooleanLiteral, ExpressibleByNilLiteral, ExpressibleByFloatLiteral {

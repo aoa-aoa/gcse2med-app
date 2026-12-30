@@ -69,8 +69,8 @@ struct DevPreviewButton: View {
         VStack(spacing: Space.xs) {
             Button { choosing = true } label: {
                 Label("Developer preview", systemImage: "hammer")
-                    .font(.custom(FontName.bold, size: 14))
-                    .foregroundStyle(Palette.onInkMuted)
+                    .font(TextStyle.small.font.weight(.semibold))
+                    .foregroundStyle(Palette.slate)
                     .padding(.vertical, Space.xs)
                     .frame(maxWidth: .infinity)
             }
@@ -299,6 +299,7 @@ final class DevServer {
         "card_progress": ["user_id", "card_id"],
         "push_tokens": ["token"],
         "thread_reads": ["thread_id"],
+        "student_data": ["user_id", "key"],
     ]
 
     @discardableResult
@@ -481,9 +482,10 @@ final class DevServer {
     private func rpc(_ name: String, _ args: Row) async throws -> JSONValue {
         switch name {
         case "content_version":
-            return "dev-preview-1"
+            return "dev-preview-3"
         case "has_full_access":
-            return true
+            // As in real life: free until they join a class (or subscribe).
+            return .bool(isMember)
         case "my_tuition":
             return myTuition()
         case "my_threads":
@@ -511,8 +513,6 @@ final class DevServer {
                 "body": "Your lessons, messages and work are in the Lessons tab.", "data": .object(["screen": "tuition"]), "read_at": .null,
             ]])
             return .object(["ok": true, "kind": "class", "class_name": className])
-        case "leaderboard_week":
-            return leaderboard(metric: Self.text(args["p_metric"]) ?? "questions")
         default:
             print("[DevPreview] No sample answer for rpc \(name)")
             throw APIError(status: 404, code: "PGRST202", message: "The preview has no \(name).")
@@ -570,40 +570,6 @@ final class DevServer {
         }
     }
 
-    private func leaderboard(metric: String) -> JSONValue {
-        let monday = Self.london.dateInterval(of: .weekOfYear, for: Date())?.start ?? Date()
-        let since = Dates.iso(monday)
-        let after: (JSONValue?) -> Bool = { Self.compare(Self.text($0) ?? "", since) != .orderedAscending }
-        let attempts = (tables["question_attempts"] ?? []).filter { after($0["answered_at"]) }
-        let mine: Int
-        switch metric {
-        case "cards":
-            mine = (tables["activity_events"] ?? []).filter { Self.text($0["kind"]) == "flashcards" && after($0["occurred_at"]) }
-                .reduce(0) { $0 + Int(Self.text($1["count"]) ?? "0")! }
-        case "growth":
-            mine = Set(attempts.compactMap { Self.text($0["topic"]) }).count
-        default:
-            mine = attempts.count
-        }
-        let others: [(String, [String: Int])] = [
-            ("medic_maya", ["questions": 142, "cards": 310, "growth": 11]),
-            ("bio_ben", ["questions": 118, "cards": 260, "growth": 9]),
-            ("zara.k", ["questions": 96, "cards": 180, "growth": 8]),
-            ("ollie_revises", ["questions": 61, "cards": 205, "growth": 6]),
-            ("hana_s", ["questions": 44, "cards": 95, "growth": 5]),
-            ("jamal07", ["questions": 23, "cards": 70, "growth": 3]),
-        ]
-        var entries = others.map { (name: $0.0, value: $0.1[metric] ?? 0, me: false) }
-        let profile = tables["profiles"]?.first { Self.text($0["id"]) == Self.me }
-        if let username = Self.text(profile?["username"]), profile?["leaderboard_opt_out"]?.boolValue != true {
-            entries.append((username, mine, true))
-        }
-        entries.sort { $0.value > $1.value }
-        return .array(entries.enumerated().map { i, e in
-            .object(["rank": .number(Double(i + 1)), "username": .string(e.name), "value": .number(Double(e.value)), "is_me": .bool(e.me)])
-        })
-    }
-
     // MARK: Sample data
 
     private static let london: Calendar = {
@@ -633,8 +599,9 @@ final class DevServer {
                 "year_group": tutored ? 11 : .null, "exam_board": tutored ? "aqa" : .null,
                 "subjects": tutored ? .from(["maths", "biology", "chemistry", "physics"]) : .array([]),
                 "science_route": "combined", "maths_tier": "higher", "first_exam_date": tutored ? "2027-05-10" : .null,
-                "daily_goal_minutes": 20, "reminder_time": "17:30", "leaderboard_opt_out": false,
-                "onboarding": tutored ? .object(["scienceTier": "H"]) : .object([:]),
+                "daily_goal_minutes": 20, "reminder_time": "17:30",
+                "onboarding": tutored ? .object(["scienceTier": "H", "boards": .object(["maths": "edexcel", "biology": "aqa", "chemistry": "aqa", "physics": "aqa"]),
+                                                                              "markLoss": .from(["calculations", "long"]), "aim": "mocks", "examTarget": "gcse"]) : .object([:]),
                 "onboarded_at": tutored ? ago(hours: 24 * 30) : .null,
             ],
             ["id": tutor, "role": "tutor", "full_name": "Priya Shah", "username": .null],
@@ -709,6 +676,7 @@ final class DevServer {
                                "count": .number(Double(5 + i % 4)), "correct": .number(Double(3 + i % 3)), "duration_sec": 600, "occurred_at": at(day, 18, 5)])
             }
             t["activity_events"] = events
+            t["student_data"] = [["user_id": me, "key": "papers", "value": .string(samplePapers()), "updated_at": ago(hours: 24)]]
         }
         tables = t
         save()
@@ -716,6 +684,21 @@ final class DevServer {
 
     /// Five questions from each of four topics per subject, with a mix of
     /// right and wrong answers so the topic map and mistake bank have something to show.
+    /// A few logged past papers, so the tracker has something to show.
+    private func samplePapers() -> String {
+        func paper(_ n: Int, _ subject: String, _ board: String, _ series: String, _ paper: String, _ daysAgo: Int, _ score: Int, _ total: Int, _ topics: [String]) -> PastPaper {
+            PastPaper(id: "sample-\(n)", subject: subject, board: board, series: series, paper: paper, tier: "Higher", date: Dates.dayKey(Date().addingTimeInterval(Double(-daysAgo) * 86_400)),
+                      score: score, total: total, topics: topics, combined: subject != "Maths")
+        }
+        let book = PaperBook(papers: [
+            paper(1, "Maths", "Edexcel", "June 2022", "Paper 1", 62, 41, 80, ["Simultaneous equations (linear)", "Circle theorems", "Histograms & frequency density"]),
+            paper(2, "Maths", "Edexcel", "November 2022", "Paper 1", 40, 48, 80, ["Circle theorems", "Vector proofs"]),
+            paper(3, "Maths", "Edexcel", "June 2023", "Paper 1", 12, 59, 80, ["Circle theorems", "Iteration"]),
+            paper(4, "Chemistry", "AQA", "June 2023", "Paper 1", 20, 38, 70, ["Moles & relative formula mass", "Electrolysis"]),
+        ])
+        return (try? JSONEncoder().encode(book)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+    }
+
     private func sampleAttempts(_ questions: [Row]) -> [Row] {
         var out: [Row] = []
         let rates = [0.2, 0.6, 1.0, 0.4]

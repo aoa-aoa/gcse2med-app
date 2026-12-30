@@ -37,6 +37,14 @@ struct Flashcard: Codable, Identifiable, Hashable {
     var prompt: String?
     var pairs: [[String]]?
     var position: Int
+    // Upgraded cards (Biology and Chemistry)
+    var chapter: Int?
+    var image: String?
+    var imageQuestion: String?
+    var imageMode: String?
+    var overlays: [CardOverlay]?
+    var practical: Bool?
+    var maths: Bool?
 
     /// The accepted spellings for each gap.
     var gapAnswers: [[String]] {
@@ -45,6 +53,31 @@ struct Flashcard: Codable, Identifiable, Hashable {
             return value.stringValue.map { [$0] } ?? []
         }
     }
+}
+
+/// A box or label drawn over a card's diagram, in percent of the picture.
+/// "c" covers a label until the answer shows; "t" is a label that always shows.
+struct CardOverlay: Codable, Hashable {
+    var k: String
+    var x: Double
+    var y: Double
+    var w: Double
+    var h: Double?
+    var t: String?
+}
+
+/// One chapter of a flashcard topic and where it sits in the specification.
+struct FlashcardChapter: Codable, Hashable, Identifiable {
+    var subject: String
+    var board: String
+    var topic: String
+    var chapter: Int
+    var specCode: String
+    var title: String
+    var sectionCode: String?
+    var sectionTitle: String?
+    var position: Int
+    var id: String { "\(subject)-\(board)-\(topic)-\(chapter)" }
 }
 
 struct QuestionTopic: Codable, Hashable {
@@ -88,6 +121,8 @@ private struct ContentSnapshot: Codable {
     var questions: [Question]
     /// Cards are downloaded per subject and board, when first needed.
     var cards: [String: [Flashcard]]
+    /// Where each chapter sits in the specification (for the spec path).
+    var chapters: [FlashcardChapter]?
 }
 
 enum ContentError: LocalizedError {
@@ -144,7 +179,8 @@ final class ContentStore {
             async let ft: [FlashcardTopic] = self.all("content_flashcard_topics", order: "subject,board,position")
             async let qt: [QuestionTopic] = self.all("content_question_topics", order: "subject,position")
             async let qs: [Question] = self.all("content_questions", order: "subject,position")
-            let fresh = ContentSnapshot(version: remoteVersion, flashcardTopics: try await ft, questionTopics: try await qt, questions: try await qs, cards: [:])
+            async let chs: [FlashcardChapter]? = try? self.all("content_flashcard_chapters", order: "subject,board,position")
+            let fresh = ContentSnapshot(version: remoteVersion, flashcardTopics: try await ft, questionTopics: try await qt, questions: try await qs, cards: [:], chapters: await chs)
             if fresh.questions.isEmpty && fresh.flashcardTopics.isEmpty { throw ContentError.empty }
             self.snapshot = fresh
             self.checkedVersion = true
@@ -189,10 +225,23 @@ final class ContentStore {
         snapshot?.flashcardTopics.first { $0.subject == subject.rawValue && $0.key == topic }?.title ?? topic
     }
 
+    /// The chapters of one subject and board, in spec order.
+    func chapters(_ subject: SubjectID, board: Board) async -> [FlashcardChapter] {
+        let snap = try? await base()
+        return (snap?.chapters ?? []).filter { $0.subject == subject.rawValue && $0.board == board.rawValue }.sorted { $0.position < $1.position }
+    }
+
+    /// Combined Science students see Edexcel's Haber process cards with
+    /// extracting metals and equilibria, where their course teaches it.
+    static func displayTopic(_ card: Flashcard, triple: Bool) -> String {
+        if !triple && card.subject == "chemistry" && card.board == "edexcel" && card.topic == "edx-separate-1" { return "edx-extracting-equilibria" }
+        return card.topic
+    }
+
     /// The cards for this student's board, course (combined or triple) and tier.
     func cards(_ subject: SubjectID, profile: Profile?) async throws -> [Flashcard] {
         var snap = try await base()
-        let board = profile?.board ?? .aqa
+        let board = profile?.board(for: subject) ?? .aqa
         let key = "\(subject.rawValue)-\(board.rawValue)"
         if snap.cards[key] == nil {
             let fetched: [Flashcard]
@@ -238,26 +287,194 @@ final class ContentStore {
 // MARK: - Marking
 
 enum Marking {
-    /// Lowercase, no accents or apostrophes, and only letters, digits and a few symbols.
-    static func normalise(_ s: String) -> String {
-        let folded = s.lowercased().decomposedStringWithCompatibilityMapping.unicodeScalars.filter { !(0x0300...0x036F).contains($0.value) }
-        var out = ""
-        for scalar in folded {
-            let c = Character(scalar)
-            if c == "\u{2019}" || c == "'" { continue }
-            if c.isASCII && (c.isLetter || c.isNumber) || ".+-\u{2212}/ ".contains(c) { out.append(c) } else { out.append(" ") }
-        }
-        return out.split(separator: " ", omittingEmptySubsequences: true).joined(separator: " ")
-    }
 
-    /// A gap answer is right if it matches any accepted spelling (case and punctuation ignored).
+    /// A gap answer is right if it matches any accepted answer. Forgiving the
+    /// way an examiner is: case, punctuation, US spellings, number words,
+    /// plurals, a leading "the", units written out, and one small typo in a
+    /// longer word (two in a long one). Chemical formulae must match exactly.
     static func gapCorrect(_ given: String, accepted: [String]) -> Bool {
-        let g = normalise(given)
+        let g = canon(given)
         guard !g.isEmpty else { return false }
         return accepted.contains { a in
-            let n = normalise(a)
-            return g == n || (n.count > 4 && g.droppingSuffixS == n.droppingSuffixS)
+            let n = canon(a)
+            if g == n { return true }
+            if isFormula(a) { return lettersAndDigits(given) == lettersAndDigits(a) }
+            let ga = stripArticle(g), na = stripArticle(n)
+            if ga == na { return true }
+            if let gv = numberAndUnit(ga), let nv = numberAndUnit(na), abs(gv.value - nv.value) <= 1e-9 * max(abs(gv.value), abs(nv.value), 1), gv.unit.isEmpty || nv.unit.isEmpty || gv.unit == nv.unit {
+                return true
+            }
+            let hasDigits = ga.contains { $0.isNumber } || na.contains { $0.isNumber }
+            if !hasDigits {
+                if ga.replacingOccurrences(of: " ", with: "") == na.replacingOccurrences(of: " ", with: "") && na.count >= 3 { return true }
+                if pluralMatch(ga, na) { return true }
+                if !ga.contains(" ") && !na.contains(" ") && na.count >= 5 && ga.count >= 4 && !confusable.contains(ga) {
+                    return editDistance(ga, na) <= (na.count >= 9 ? 2 : 1)
+                }
+            }
+            return false
         }
+    }
+
+    /// Real words one letter apart that mean different things (alkane, alkene):
+    /// typing one of these is never treated as a typo of another.
+    private static let confusable: Set<String> = [
+        "alkane", "alkene", "ethane", "ethene", "propane", "propene", "butane", "butene", "pentane", "pentene", "hexane", "hexene",
+        "methane", "octane", "octene", "decane", "decene", "sulfate", "sulfite", "sulfide", "nitrate", "nitrite", "chloride", "chlorine",
+        "bromide", "bromine", "fluoride", "fluorine", "iodide", "iodine", "anode", "anion", "cation", "oxide", "oxides", "ionic", "ionise",
+        "mitosis", "meiosis", "haploid", "diploid", "glucose", "sucrose", "maltose", "lactose", "fructose",
+    ]
+
+    private static let usToUK: [String: String] = [
+        "estrogen": "oestrogen", "color": "colour", "colored": "coloured", "tumor": "tumour", "vapor": "vapour", "behavior": "behaviour",
+        "hemoglobin": "haemoglobin", "fetus": "foetus", "esophagus": "oesophagus", "fiber": "fibre", "fibers": "fibres", "fertilizer": "fertiliser",
+        "fertilizers": "fertilisers", "fertilization": "fertilisation", "specialized": "specialised", "neutralize": "neutralise", "neutralized": "neutralised",
+        "catalyze": "catalyse", "analyze": "analyse", "ionize": "ionise", "sulphur": "sulfur", "sulphate": "sulfate", "sulphuric": "sulfuric",
+        "sulphide": "sulfide", "aluminum": "aluminium", "cesium": "caesium", "meter": "metre", "meters": "metres", "liter": "litre", "liters": "litres",
+        "center": "centre", "anemia": "anaemia", "leukemia": "leukaemia", "feces": "faeces", "gray": "grey", "aging": "ageing", "mold": "mould",
+        "defense": "defence", "organize": "organise", "organized": "organised", "organization": "organisation", "recognize": "recognise",
+        "synthesize": "synthesise", "hydrolyze": "hydrolyse", "electrolyze": "electrolyse", "oxidize": "oxidise", "oxidized": "oxidised",
+        "polymerize": "polymerise", "polymerization": "polymerisation", "crystallize": "crystallise", "crystallization": "crystallisation",
+        "glycogen": "glycogen", "diarrhea": "diarrhoea", "hypoglycemia": "hypoglycaemia", "hyperglycemia": "hyperglycaemia",
+    ]
+    private static let numberWords: [String: String] = [
+        "zero": "0", "one": "1", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "seven": "7", "eight": "8", "nine": "9",
+        "ten": "10", "eleven": "11", "twelve": "12", "twenty": "20", "thirty": "30", "forty": "40", "fifty": "50", "hundred": "100",
+    ]
+    private static let unitWords: [String: String] = [
+        "second": "s", "seconds": "s", "metre": "m", "metres": "m", "gram": "g", "grams": "g", "kilogram": "kg", "kilograms": "kg",
+        "mole": "mol", "moles": "mol", "litre": "l", "litres": "l", "degree": "°", "degrees": "°", "kilojoule": "kj", "kilojoules": "kj",
+        "joule": "j", "joules": "j", "minute": "min", "minutes": "min", "hour": "h", "hours": "h", "percent": "%", "per cent": "%",
+    ]
+
+    /// Lowercase, subscripts and superscripts as plain digits, one kind of dash,
+    /// British spellings, number words as digits.
+    static func canon(_ s: String) -> String {
+        var t = ""
+        for scalar in s.unicodeScalars {
+            let v = scalar.value
+            if (0x2080...0x2089).contains(v) { t.append(String(v - 0x2080)); continue }
+            if v == 0x2070 { t.append("0"); continue }
+            if v == 0x00B9 { t.append("1"); continue }
+            if v == 0x00B2 { t.append("2"); continue }
+            if v == 0x00B3 { t.append("3"); continue }
+            if (0x2074...0x2079).contains(v) { t.append(String(v - 0x2070)); continue }
+            if v == 0x207A || v == 0x208A { t.append("+"); continue }
+            if v == 0x207B || v == 0x208B || v == 0x2212 || v == 0x2013 || v == 0x2014 || v == 0x2010 { t.append("-"); continue }
+            if v == 0x00D7 || v == 0x00B7 { t.append("x"); continue }
+            if v == 0x2103 { t.append("°c"); continue }
+            t.unicodeScalars.append(scalar)
+        }
+        t = t.lowercased().folding(options: .diacriticInsensitive, locale: nil)
+        t = t.replacingOccurrences(of: "\u{2019}", with: "").replacingOccurrences(of: "'", with: "")
+        t = t.replacingOccurrences(of: "per cent", with: "%")
+        // Punctuation to spaces (keep the symbols answers use).
+        var cleaned = ""
+        for c in t {
+            if c.isLetter || c.isNumber || ".+-/%°^ ".contains(c) { cleaned.append(c) } else { cleaned.append(" ") }
+        }
+        var words = cleaned.split(separator: " ").map(String.init)
+        words = words.map { usToUK[$0] ?? numberWords[$0] ?? $0 }
+        var out = words.joined(separator: " ")
+        while out.hasSuffix(".") { out.removeLast() }
+        out = out.replacingOccurrences(of: " °", with: "°").replacingOccurrences(of: "° c", with: "°c").replacingOccurrences(of: "degrees c", with: "°c")
+        out = out.replacingOccurrences(of: "-", with: " ").replacingOccurrences(of: "  ", with: " ")
+        return out.trimmingCharacters(in: .whitespaces)
+    }
+
+    /// Lowercase, no accents or apostrophes, and only letters, digits and a few symbols.
+    static func normalise(_ s: String) -> String { canon(s) }
+
+    private static func stripArticle(_ s: String) -> String {
+        for a in ["the ", "a ", "an "] where s.hasPrefix(a) { return String(s.dropFirst(a.count)) }
+        return s
+    }
+
+    private static func lettersAndDigits(_ s: String) -> String {
+        canon(s).filter { $0.isLetter || $0.isNumber || $0 == "+" || $0 == "-" }.replacingOccurrences(of: " ", with: "")
+    }
+
+    /// Chemical formulae and symbols (CO2, Na+, H2O): case matters, so these never get typo allowance.
+    static func isFormula(_ raw: String) -> Bool {
+        let t = raw.trimmingCharacters(in: .whitespaces)
+        guard !t.isEmpty, t.count <= 14, !t.contains(" ") else { return false }
+        let uppers = t.filter { $0.isUppercase }.count
+        let hasDigit = t.contains { $0.isNumber || (0x2080...0x2089).contains($0.unicodeScalars.first!.value) }
+        let allowed = t.allSatisfy { $0.isLetter || $0.isNumber || "()[]+-⁺⁻₊₋²³₀₁₂₃₄₅₆₇₈₉".contains($0) }
+        return allowed && t.first?.isUppercase == true && (uppers >= 2 || hasDigit || t.count <= 2 || t.hasSuffix("+") || t.hasSuffix("-"))
+    }
+
+    private static func pluralMatch(_ a: String, _ b: String) -> Bool {
+        guard a.count >= 3, b.count >= 3 else { return false }
+        if a + "s" == b || b + "s" == a || a + "es" == b || b + "es" == a { return true }
+        if a.hasSuffix("y") && String(a.dropLast()) + "ies" == b { return true }
+        if b.hasSuffix("y") && String(b.dropLast()) + "ies" == a { return true }
+        return false
+    }
+
+    /// "25 cm3", "0.5 mol/dm3": the number and the unit, units written out made short.
+    private static func numberAndUnit(_ s: String) -> (value: Double, unit: String)? {
+        var t = s
+        for (word, short) in unitWords { t = t.replacingOccurrences(of: " " + word, with: short) }
+        t = t.replacingOccurrences(of: " ", with: "")
+        var numberPart = ""
+        var idx = t.startIndex
+        while idx < t.endIndex, t[idx].isNumber || t[idx] == "." || (idx == t.startIndex && (t[idx] == "-" || t[idx] == "+")) {
+            numberPart.append(t[idx])
+            idx = t.index(after: idx)
+        }
+        guard !numberPart.isEmpty, let value = Double(numberPart) else { return nil }
+        let unit = String(t[idx...])
+        if unit.count > 8 { return nil }
+        return (value, unit)
+    }
+
+    /// Edit distance, counting two swapped letters as one slip.
+    private static func editDistance(_ a: String, _ b: String) -> Int {
+        let x = Array(a), y = Array(b)
+        if abs(x.count - y.count) > 2 { return 9 }
+        var d = Array(repeating: Array(repeating: 0, count: y.count + 1), count: x.count + 1)
+        for i in 0...x.count { d[i][0] = i }
+        for j in 0...y.count { d[0][j] = j }
+        if x.isEmpty || y.isEmpty { return max(x.count, y.count) }
+        for i in 1...x.count {
+            for j in 1...y.count {
+                let cost = x[i - 1] == y[j - 1] ? 0 : 1
+                d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost)
+                if i > 1, j > 1, x[i - 1] == y[j - 2], x[i - 2] == y[j - 1] { d[i][j] = min(d[i][j], d[i - 2][j - 2] + 1) }
+            }
+        }
+        return d[x.count][y.count]
+    }
+
+    /// Marks every gap of a card. Answers that can go in either order
+    /// ("___ and ___") count wherever they're typed.
+    static func gradeGaps(_ card: Flashcard, values: [String]) -> [Bool] {
+        let answers = card.gapAnswers
+        let parts = (card.gapText ?? "").components(separatedBy: "___")
+        var used = Set<Int>()
+        var marks: [Bool] = []
+        for (i, value) in values.enumerated() {
+            if i < answers.count, !used.contains(i), gapCorrect(value, accepted: answers[i]) {
+                used.insert(i)
+                marks.append(true)
+                continue
+            }
+            var matched = false
+            for j in answers.indices where j != i && !used.contains(j) {
+                let lo = min(i, j), hi = max(i, j)
+                let between = hi == lo + 1 && hi < parts.count ? parts[hi].trimmingCharacters(in: .whitespaces).lowercased() : "x"
+                let joiner = ["", ",", "and", "or", "/", "&", ", and", ";"].contains(between)
+                let overlap = !Set(answers[i].map(canon)).isDisjoint(with: Set(answers[j].map(canon)))
+                if (joiner || overlap) && gapCorrect(value, accepted: answers[j]) {
+                    used.insert(j)
+                    matched = true
+                    break
+                }
+            }
+            marks.append(matched)
+        }
+        return marks
     }
 
     /// Numeric answers: tolerance, optional units, commas, and fractions like 3/4.
